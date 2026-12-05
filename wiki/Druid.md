@@ -20,4 +20,5 @@ don't consume a share of the pool.
 - **Health sacrificed:** 25
 
 Revives yourself if downed, or revives a fallen ally whose severed head
-you're physically holding, at the cost of some of your own health.
+you're physically holding. Reviving an ally costs you some of your own
+health; reviving yourself is free.

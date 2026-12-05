@@ -3,11 +3,11 @@
 Adds RPG classes to R.E.P.O., each with 2 unique active skills.
 
 ![Status](https://img.shields.io/badge/Status-Testing-orange)
-![Version](https://img.shields.io/badge/Version-2.1.1-blue)
+![Version](https://img.shields.io/badge/Version-2.1.2-blue)
 
 ## Features
 
-- 5 classes, each with 2 active skills and an in-game cooldown HUD
+- 7 classes, each with 2 active skills and an in-game cooldown HUD
 - Class selection in the shop and lobby, saved per save file
 - Configurable keybinds: `F` / `R` use the skills, `F6` / `F8` change class, `H` shows/hides the HUD (see the BepInEx config)
 - Multiplayer: skills with a world effect go through the host, so **the host must have the mod**

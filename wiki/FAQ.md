@@ -8,7 +8,7 @@ Select your class in the shop or lobby using the class selection HUD. Use
 ### How do I use a skill?
 
 Press the primary skill key (`F` by default) for your class's first skill,
-or the secondary skill key (`G` by default) for the second. The HUD shows
+or the secondary skill key (`R` by default) for the second. The HUD shows
 each skill's name, description, properties and remaining cooldown.
 
 ### My skill doesn't seem to do anything
