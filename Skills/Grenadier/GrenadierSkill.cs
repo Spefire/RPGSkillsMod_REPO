@@ -3,7 +3,7 @@ using UnityEngine;
 
 internal class GrenadierSkill : Skill
 {
-    private readonly int GrenadeCount = SkillConfig.Int("Grenadier", "Grenades", 5, 1, GrenadierSalvoRelay.MaxGrenades, "Number of grenades thrown by KABOUM.");
+    private readonly int GrenadeCount = SkillConfig.Int("Grenadier", "Grenades", 3, 1, GrenadierSalvoRelay.MaxGrenades, "Number of grenades thrown by KABOUM.");
 
     public GrenadierSkill()
     {

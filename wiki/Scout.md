@@ -6,12 +6,12 @@
 
 - **Cooldown:** 60s
 - **Duration:** 15s
-- **Speed:** x2
-- **Size:** x0.2
+- **Speed:** +4 sprint speed levels
+- **Size:** x0.25
 
-Keeps your stamina full, shrinks your size and collision to a fifth and doubles
-your movement speed for the duration. Other players with the mod see your model
-shrink too.
+Keeps your stamina full, shrinks your size and collision to a quarter and adds
+sprint speed levels (like the shop's sprint upgrade) for the duration. Other
+players with the mod see your model shrink too.
 
 ## Treasure Sense (Secondary)
 

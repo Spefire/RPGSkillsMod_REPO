@@ -9,10 +9,11 @@ internal class ScoutSkill : Skill
     private Vector3 originalCrouchScale;
     private Vector3 originalCameraOffset;
     private float originalCrouchCameraPosition;
+    private string grantedSteamId;
 
     private readonly float Duration = SkillConfig.Duration("Scout", 15f);
-    private readonly float SpeedMultiplier = SkillConfig.Float("Scout", "SpeedMultiplier", 2f, 1f, 10f, "Movement speed multiplier while shrunk.");
-    private readonly float SizeMultiplier = SkillConfig.Float("Scout", "SizeMultiplier", 0.2f, 0.1f, 1f, "Size multiplier while shrunk.");
+    private readonly int SpeedLevels = SkillConfig.Int("Scout", "SpeedLevels", 4, 1, 20, "Sprint speed levels granted while shrunk.");
+    private readonly float SizeMultiplier = SkillConfig.Float("Scout", "SizeMultiplier", 0.25f, 0.1f, 1f, "Size multiplier while shrunk.");
 
     public ScoutSkill()
     {
@@ -21,7 +22,7 @@ internal class ScoutSkill : Skill
         Cooldown = SkillConfig.Cooldown("Scout", 60f);
         ActiveDuration = Duration;
 
-        Properties.Add($"Speed: x{SpeedMultiplier}");
+        Properties.Add($"Speed levels: +{SpeedLevels}");
         Properties.Add($"Size: x{SizeMultiplier:0.##}");
         Properties.Add($"Duration: {Duration}s");
     }
@@ -42,7 +43,6 @@ internal class ScoutSkill : Skill
             return;
 
         PlayerController.instance.EnergyCurrent = PlayerController.instance.EnergyStart;
-        PlayerController.instance.OverrideSpeed(SpeedMultiplier);
 
         timer -= Time.deltaTime;
 
@@ -83,6 +83,9 @@ internal class ScoutSkill : Skill
             CameraCrouchPosition.instance.Position = originalCrouchCameraPosition * SizeMultiplier;
         }
 
+        grantedSteamId = SemiFunc.PlayerGetSteamID(PlayerAvatar.instance);
+        PunManager.instance.UpgradePlayerSprintSpeed(grantedSteamId, SpeedLevels);
+
         ScoutScaleRelay.Broadcast(SizeMultiplier);
 
         return true;
@@ -105,6 +108,13 @@ internal class ScoutSkill : Skill
 
         if (CameraCrouchPosition.instance != null)
             CameraCrouchPosition.instance.Position = originalCrouchCameraPosition;
+
+        if (PunManager.instance != null && grantedSteamId != null)
+            PunManager.instance.UpgradePlayerSprintSpeed(grantedSteamId, -SpeedLevels);
+        else
+            Plugin.Log.LogWarning("Scout skill ended but the speed bonus could not be reverted.");
+
+        grantedSteamId = null;
 
         ScoutScaleRelay.Broadcast(1f);
 

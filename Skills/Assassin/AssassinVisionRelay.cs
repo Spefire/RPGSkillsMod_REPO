@@ -44,6 +44,9 @@ internal class AssassinVisionRelay : MonoBehaviour
 
         while (timer > 0f && target != null && !Traverse.Create(target).Field("deadSet").GetValue<bool>())
         {
+            // The game only shows the wings while tumbling; keep them displayed for the whole duration.
+            target.OverrideTumbleWings(false, 0.2f);
+
             if (target.upgradeTumbleWingsLogic != null)
                 Traverse.Create(target.upgradeTumbleWingsLogic).Field("tumbleWingTimer").SetValue(1f);
 

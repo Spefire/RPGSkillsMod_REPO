@@ -7,7 +7,7 @@ internal class DuplicatorSkill : Skill
     {
         Name = "Duplicate";
         Description = "Copies the valuable you're holding.";
-        Cooldown = SkillConfig.Cooldown("Duplicator", 120f);
+        Cooldown = SkillConfig.Cooldown("Duplicator", 180f);
     }
 
     public override bool Execute()

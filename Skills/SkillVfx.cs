@@ -22,7 +22,8 @@ internal static class SkillVfx
 
     public static void PlayCastEffect(PlayerAvatar caster, PlayerClass playerClass, float duration)
     {
-        if (caster == null || playerClass == PlayerClass.None)
+        // A downed caster is inactive until the revive lands: the cleanup coroutine couldn't run and the effect would stay forever.
+        if (caster == null || playerClass == PlayerClass.None || !caster.gameObject.activeInHierarchy)
             return;
 
         GameObject template = AssetManager.instance != null ? AssetManager.instance.prefabTeleportEffect : null;

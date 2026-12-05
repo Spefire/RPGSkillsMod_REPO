@@ -4,7 +4,7 @@
 
 > Copies the valuable you're holding.
 
-- **Cooldown:** 120s
+- **Cooldown:** 180s
 
 Spawns a copy of the valuable you're holding just above it, worth the same
 amount. Fails (without using the cooldown) if you aren't holding a valuable;

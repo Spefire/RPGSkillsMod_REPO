@@ -15,7 +15,7 @@ In multiplayer the host must have the mod.
 > Launches a grenade volley. Hurts allies too.
 
 - **Cooldown:** 90s
-- **Grenades:** 5
+- **Grenades:** 3
 
 Throws a quick salvo of armed explosive grenades in the direction you're
 looking, each with a short random fuse.
