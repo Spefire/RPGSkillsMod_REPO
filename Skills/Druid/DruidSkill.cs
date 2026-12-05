@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using System.Linq;
 using HarmonyLib;
+using Photon.Pun;
 using UnityEngine;
 
 internal class DruidSkill : Skill
@@ -87,10 +89,17 @@ internal class DruidSkill : Skill
         if (healAmounts.Count == 0)
             return false;
 
+        bool needsRelay = SemiFunc.IsMultiplayer() && !PhotonNetwork.IsMasterClient;
+
+        if (needsRelay && healAmounts.Keys.Any(player => player != caster) && !ModNetwork.EnsureHostHasMod())
+            return false;
+
         foreach (KeyValuePair<PlayerAvatar, int> entry in healAmounts)
         {
             if (entry.Key == caster)
                 caster.playerHealth.Heal(entry.Value, true);
+            else if (needsRelay)
+                ModNetwork.TryRpcToMaster(entry.Key.photonView, nameof(DruidHealRelay.RequestHealRPC), entry.Value);
             else
                 entry.Key.playerHealth.HealOther(entry.Value, true);
         }

@@ -42,5 +42,9 @@ the player casting the skill.
 | `Ranger` | `Cooldown` (60), `Radius` (30), `Duration` (20) |
 | `Warrior` | `Cooldown` (90), `Duration` (15), `StrengthLevels` (20) |
 | `TreasureHunter` | `Cooldown` (60), `Radius` (15) |
+| `Duplicator` | `Cooldown` (120) |
+| `Minimoys` | `Cooldown` (60), `Duration` (15), `SpeedMultiplier` (3), `SizeMultiplier` (0.33) |
+| `Reloader` | `Cooldown` (45) |
+| `Grenadier` | `Cooldown` (90), `Grenades` (5) |
 
 Cooldowns and durations are in seconds, radii in meters.

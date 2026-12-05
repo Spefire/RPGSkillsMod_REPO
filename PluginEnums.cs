@@ -5,7 +5,9 @@
     Paladin,
     Scout,
     Druid,
-    Mage
+    Mage,
+    Enchanter,
+    Soldier
 }
 
 public enum SkillSlot

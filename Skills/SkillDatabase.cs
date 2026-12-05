@@ -39,6 +39,14 @@ public static class SkillDatabase
         {
             PlayerClass.Mage,
             new ClassSkills(new AssassinSkill(), new BlacksmithSkill())
+        },
+        {
+            PlayerClass.Enchanter,
+            new ClassSkills(new DuplicatorSkill(), new MinimoysSkill())
+        },
+        {
+            PlayerClass.Soldier,
+            new ClassSkills(new ReloaderSkill(), new GrenadierSkill())
         }
     };
 

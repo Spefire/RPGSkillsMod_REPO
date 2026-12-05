@@ -8,12 +8,19 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 
 ## [Unreleased]
 
+---
+
+## [2.1.0] - Enchanter & Soldier
+
 ### Fixed
 
 * The class and skill HUD now hides while the map is open, during the moon announcement, and whenever the game hides its own HUD, instead of overlapping with them.
+* *Nature's Blessing* now heals allies when the Druid is not the host (the game rejects heal RPCs from non-host players, so the host relays them). Refused, without using the cooldown, if the host doesn't have the mod.
 
 ### Added
 
+* New **Enchanter** class: *Duplicate* (copies the held item) and *Minimoys* (shrinks you to a third of your size and triples your speed).
+* New **Soldier** class: *Reload* (fully recharges the held item) and *KABOUM* (launches a volley of explosive grenades in front of you).
 * Cooldowns, durations, radii, and a few amounts (Druid heal, Necromancer sacrifice, Warrior strength levels) are now configurable per skill in the `.cfg` file. Defaults are unchanged. A game restart is required to apply changes.
 
 ---

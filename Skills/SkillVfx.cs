@@ -16,6 +16,8 @@ internal static class SkillVfx
         { PlayerClass.Scout, new Color(0.9f, 0.9f, 0.1f) },
         { PlayerClass.Druid, new Color(0.25f, 0.85f, 0.25f) },
         { PlayerClass.Mage, new Color(0.6f, 0.1f, 0.9f) },
+        { PlayerClass.Enchanter, new Color(0.1f, 0.8f, 0.8f) },
+        { PlayerClass.Soldier, new Color(0.9f, 0.5f, 0.1f) },
     };
 
     public static void PlayCastEffect(PlayerAvatar caster, PlayerClass playerClass, float duration)
