@@ -1,3 +1,4 @@
+using HarmonyLib;
 using Photon.Pun;
 using UnityEngine;
 
@@ -9,7 +10,7 @@ internal class RangerSkill : Skill
     public RangerSkill()
     {
         Name = "Predator Sense";
-        Description = "Marks nearby enemies on the map, revealing them to every player.";
+        Description = "Marks enemies and allies on the map.";
         Cooldown = SkillConfig.Cooldown("Ranger", 60f);
         ActiveDuration = Duration;
 
@@ -20,10 +21,41 @@ internal class RangerSkill : Skill
     public override bool Execute()
     {
         int revealed = RevealNearbyEnemies();
+        int allies = RevealAllies();
 
-        Plugin.Log.LogInfo($"Ranger skill used, revealed {revealed} enemies.");
+        Plugin.Log.LogInfo($"Ranger skill used, revealed {revealed} enemies and {allies} allies.");
 
         return true;
+    }
+
+    private int RevealAllies()
+    {
+        if (GameDirector.instance == null)
+            return 0;
+
+        int revealed = 0;
+
+        foreach (PlayerAvatar ally in GameDirector.instance.PlayerList)
+        {
+            if (ally == null)
+                continue;
+
+            if (Traverse.Create(ally).Field("isDisabled").GetValue<bool>() || Traverse.Create(ally).Field("deadSet").GetValue<bool>())
+                continue;
+
+            if (!SemiFunc.IsMultiplayer())
+            {
+                ally.GetComponent<AllyMapReveal>().RevealRPC(Duration);
+            }
+            else
+            {
+                ModNetwork.RpcToModdedPlayers(ally.photonView, nameof(AllyMapReveal.RevealRPC), Duration);
+            }
+
+            revealed++;
+        }
+
+        return revealed;
     }
 
     private int RevealNearbyEnemies()

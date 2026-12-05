@@ -111,6 +111,8 @@
     <Compile Include="Skills\Paladin\PaladinSkill.cs" />
     <Compile Include="Skills\Ranger\RangerSkill.cs" />
     <Compile Include="Skills\Ranger\EnemyMapReveal.cs" />
+    <Compile Include="Skills\Ranger\MapMarker.cs" />
+    <Compile Include="Skills\Ranger\AllyMapReveal.cs" />
     <Compile Include="Skills\Ranger\EnemyRevealPatch.cs" />
     <Compile Include="Skills\Blacksmith\PhysGrabObjectRelay.cs" />
     <Compile Include="Skills\Blacksmith\PhysGrabObjectRelayPatch.cs" />

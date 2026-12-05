@@ -2,7 +2,7 @@
 
 ## Berserk (Primary)
 
-> Increases your strength.
+> Boosts your strength.
 
 - **Cooldown:** 90s
 - **Duration:** 15s
@@ -14,11 +14,12 @@ cleanly once the duration ends.
 
 ## Predator Sense (Secondary)
 
-> Marks nearby enemies on the map, revealing them to every player.
+> Marks enemies and allies on the map.
 
 - **Cooldown:** 60s
-- **Radius:** 30m
+- **Radius:** 30m (enemies)
 - **Duration:** 20s
 
-Reveals every enemy within range on the map, for all players, for the
-duration.
+Reveals every enemy within range in red on the map, for all players, for the
+duration. Living players also appear in blue on every player's map, at any
+distance.
