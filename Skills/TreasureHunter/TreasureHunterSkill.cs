@@ -26,7 +26,7 @@ internal class TreasureHunterSkill : Skill
     {
         PlayerAvatar caster = PlayerAvatar.instance;
 
-        foreach (ValuableObject valuable in Object.FindObjectsOfType<ValuableObject>())
+        foreach (ValuableObject valuable in Object.FindObjectsByType<ValuableObject>(FindObjectsSortMode.None))
         {
             float distance = Vector3.Distance(
                 valuable.transform.position,

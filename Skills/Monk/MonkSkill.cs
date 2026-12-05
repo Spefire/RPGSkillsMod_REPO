@@ -42,7 +42,7 @@ internal class MonkSkill : Skill
 
     private bool PushBackNearbyEnemies(PlayerAvatar caster)
     {
-        foreach (Enemy enemy in Object.FindObjectsOfType<Enemy>())
+        foreach (Enemy enemy in Object.FindObjectsByType<Enemy>(FindObjectsSortMode.None))
         {
             Vector3 offset = enemy.CenterTransform.position - caster.transform.position;
             float distance = offset.magnitude;

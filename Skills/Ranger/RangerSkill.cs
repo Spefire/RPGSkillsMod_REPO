@@ -64,7 +64,7 @@ internal class RangerSkill : Skill
 
         int revealed = 0;
 
-        foreach (Enemy enemy in Object.FindObjectsOfType<Enemy>())
+        foreach (Enemy enemy in Object.FindObjectsByType<Enemy>(FindObjectsSortMode.None))
         {
             if (enemy == null || enemy.CenterTransform == null)
                 continue;

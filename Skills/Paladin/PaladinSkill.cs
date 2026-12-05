@@ -33,7 +33,7 @@ internal class PaladinSkill : Skill
     {
         PlayerAvatar caster = PlayerAvatar.instance;
 
-        foreach (Enemy enemy in Object.FindObjectsOfType<Enemy>())
+        foreach (Enemy enemy in Object.FindObjectsByType<Enemy>(FindObjectsSortMode.None))
         {
             float distance = Vector3.Distance(
                 enemy.CenterTransform.position,
