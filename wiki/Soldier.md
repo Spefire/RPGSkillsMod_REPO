@@ -2,7 +2,7 @@
 
 ## Reload (Primary)
 
-> Fully recharges the item you're currently holding.
+> Recharges your held item.
 
 - **Cooldown:** 45s
 
@@ -12,7 +12,7 @@ In multiplayer the host must have the mod.
 
 ## KABOUM (Secondary)
 
-> Launches a volley of explosive grenades in front of you.
+> Launches a grenade volley. Hurts allies too.
 
 - **Cooldown:** 90s
 - **Grenades:** 5

@@ -1,4 +1,6 @@
+using HarmonyLib;
 using Photon.Pun;
+using System.Collections.Generic;
 using UnityEngine;
 
 internal class PhysGrabObjectRelay : MonoBehaviour
@@ -23,20 +25,7 @@ internal class PhysGrabObjectRelay : MonoBehaviour
 
     public bool CanDuplicate()
     {
-        ItemAttributes attributes = GetComponent<ItemAttributes>();
-
-        if (attributes == null || attributes.item == null || !attributes.item.prefab.IsValid())
-            return false;
-
-        switch (attributes.item.itemType)
-        {
-            case SemiFunc.itemType.item_upgrade:
-            case SemiFunc.itemType.player_upgrade:
-            case SemiFunc.itemType.power_crystal:
-                return false;
-            default:
-                return true;
-        }
+        return GetComponent<ValuableObject>() != null;
     }
 
     // Battery and item spawning are host-authoritative, so remote callers go through these RPCs.
@@ -64,21 +53,93 @@ internal class PhysGrabObjectRelay : MonoBehaviour
             GetComponent<ItemBattery>().SetBatteryLife(100);
     }
 
-    public void Duplicate()
+    public bool Duplicate()
     {
         if (!CanDuplicate())
-            return;
+            return false;
 
-        PrefabRef prefab = GetComponent<ItemAttributes>().item.prefab;
-        Vector3 position = transform.position + Vector3.up * DuplicateSpawnHeight;
+        string resourcePath = FindValuableResourcePath(out GameObject prefab);
 
-        if (SemiFunc.IsMultiplayer())
+        if (prefab == null)
         {
-            PhotonNetwork.InstantiateRoomObject(prefab.ResourcePath, position, transform.rotation, 0);
+            Plugin.Log.LogWarning($"Duplicate failed: no prefab found for '{name}'.");
+            return false;
         }
-        else if (prefab.Prefab != null)
+
+        Vector3 position = transform.position + Vector3.up * SpawnHeight();
+        GameObject copy = SemiFunc.IsMultiplayer()
+            ? PhotonNetwork.InstantiateRoomObject(resourcePath, position, transform.rotation, 0)
+            : Instantiate(prefab, position, transform.rotation);
+
+        if (copy == null)
+            return false;
+
+        // Keeps the copy worth the same as the original instead of re-rolling its value.
+        ValuableObject original = GetComponent<ValuableObject>();
+        ValuableObject duplicate = copy.GetComponent<ValuableObject>();
+
+        if (duplicate != null)
+            Traverse.Create(duplicate).Field("dollarValueOverride").SetValue((int)Traverse.Create(original).Field("dollarValueOriginal").GetValue<float>());
+
+        return true;
+    }
+
+    private float SpawnHeight()
+    {
+        Collider[] colliders = GetComponentsInChildren<Collider>();
+
+        if (colliders.Length == 0)
+            return DuplicateSpawnHeight;
+
+        Bounds bounds = colliders[0].bounds;
+
+        foreach (Collider collider in colliders)
+            bounds.Encapsulate(collider.bounds);
+
+        return Mathf.Max(DuplicateSpawnHeight, bounds.size.y);
+    }
+
+    // Spawned valuables are plain clones of a pooled prefab, so the prefab is found back by name.
+    private string FindValuableResourcePath(out GameObject prefab)
+    {
+        string prefabName = name.Replace("(Clone)", "").Trim();
+        RunManager run = RunManager.instance;
+
+        prefab = null;
+
+        if (run == null)
+            return null;
+
+        Dictionary<string, GameObject> cache = Traverse.Create(run).Field("multiplayerPool").GetValue<MultiplayerPool>()?.ResourceCache;
+
+        if (cache != null)
         {
-            Instantiate(prefab.Prefab, position, transform.rotation);
+            foreach (KeyValuePair<string, GameObject> entry in cache)
+            {
+                if (entry.Value != null && entry.Value.name == prefabName && entry.Value.GetComponent<ValuableObject>() != null)
+                {
+                    prefab = entry.Value;
+                    return entry.Key;
+                }
+            }
         }
+
+        Dictionary<string, Object> singleplayerPool = Traverse.Create(run).Field("singleplayerPool").GetValue<Dictionary<string, Object>>();
+
+        if (singleplayerPool != null)
+        {
+            foreach (KeyValuePair<string, Object> entry in singleplayerPool)
+            {
+                GameObject candidate = entry.Value as GameObject;
+
+                if (candidate != null && candidate.name == prefabName && candidate.GetComponent<ValuableObject>() != null)
+                {
+                    prefab = candidate;
+                    return entry.Key;
+                }
+            }
+        }
+
+        return null;
     }
 }

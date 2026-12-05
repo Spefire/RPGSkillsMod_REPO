@@ -10,7 +10,7 @@ internal class ScoutSkill : Skill
     public ScoutSkill()
     {
         Name = "Best Runner";
-        Description = "Grants infinite stamina.";
+        Description = "Infinite stamina.";
         Cooldown = SkillConfig.Cooldown("Scout", 60f);
         ActiveDuration = Duration;
 

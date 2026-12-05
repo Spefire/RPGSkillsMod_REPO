@@ -8,7 +8,7 @@ internal class GrenadierSkill : Skill
     public GrenadierSkill()
     {
         Name = "KABOUM";
-        Description = "Launches a volley of explosive grenades in front of you. Explosions hurt everyone, you included.";
+        Description = "Launches a grenade volley. Hurts allies too.";
         Cooldown = SkillConfig.Cooldown("Grenadier", 90f);
 
         Properties.Add($"Grenades: {GrenadeCount}");

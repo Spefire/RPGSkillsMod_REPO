@@ -2,7 +2,7 @@
 
 ## Divine Taunt (Primary)
 
-> Grants invulnerability, but forces nearby enemies to focus you.
+> Invulnerable, but enemies target you.
 
 - **Cooldown:** 60s
 - **Duration:** 10s
@@ -13,7 +13,7 @@ within range to target you for the duration.
 
 ## Shockwave (Secondary)
 
-> Releases a powerful shockwave, stunning all nearby enemies.
+> Stuns all nearby enemies.
 
 - **Cooldown:** 75s
 - **Radius:** 10m

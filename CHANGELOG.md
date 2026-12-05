@@ -8,6 +8,10 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 
 ## [Unreleased]
 
+### Added
+* *Phantom* now also grants **tumble wings** for its duration: while tumbling you can fly freely, with an unlimited wing gauge. Visible to every player. New `Assassin` > `WingsLevel` config (default 10).
+* *Predator Sense* now also marks **players in blue** on the map for every player, alongside the red enemy markers (each player sees their teammates, at any distance).
+
 ---
 
 ## [2.1.0] - Enchanter & Soldier
@@ -19,7 +23,7 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 
 ### Added
 
-* New **Enchanter** class: *Duplicate* (copies the held item) and *Minimoys* (shrinks you to a third of your size and triples your speed).
+* New **Enchanter** class: *Duplicate* (copies the held valuable) and *Minimoys* (shrinks you to a quarter of your size and doubles your speed).
 * New **Soldier** class: *Reload* (fully recharges the held item) and *KABOUM* (launches a volley of explosive grenades in front of you).
 * Cooldowns, durations, radii, and a few amounts (Druid heal, Necromancer sacrifice, Warrior strength levels) are now configurable per skill in the `.cfg` file. Defaults are unchanged. A game restart is required to apply changes.
 

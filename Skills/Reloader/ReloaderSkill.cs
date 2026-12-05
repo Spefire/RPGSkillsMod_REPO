@@ -6,7 +6,7 @@ internal class ReloaderSkill : Skill
     public ReloaderSkill()
     {
         Name = "Reload";
-        Description = "Fully recharges the item you're currently holding.";
+        Description = "Recharges your held item.";
         Cooldown = SkillConfig.Cooldown("Reloader", 45f);
     }
 

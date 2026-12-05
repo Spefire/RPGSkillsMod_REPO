@@ -6,7 +6,7 @@ internal class DuplicatorSkill : Skill
     public DuplicatorSkill()
     {
         Name = "Duplicate";
-        Description = "Creates a copy of the item you're currently holding.";
+        Description = "Copies the valuable you're holding.";
         Cooldown = SkillConfig.Cooldown("Duplicator", 120f);
     }
 
@@ -14,7 +14,7 @@ internal class DuplicatorSkill : Skill
     {
         if (!DuplicateHeldItem())
         {
-            Plugin.Log.LogInfo("Enchanter skill failed: no duplicable item held, or the host can't relay it.");
+            Plugin.Log.LogInfo("Enchanter skill failed: no valuable held, or the host can't relay it.");
             return false;
         }
 
@@ -36,10 +36,7 @@ internal class DuplicatorSkill : Skill
             return false;
 
         if (!SemiFunc.IsMultiplayer())
-        {
-            relay.Duplicate();
-            return true;
-        }
+            return relay.Duplicate();
 
         return ModNetwork.TryRpcToMaster(relay.GetComponent<PhotonView>(), nameof(PhysGrabObjectRelay.DuplicateRPC));
     }

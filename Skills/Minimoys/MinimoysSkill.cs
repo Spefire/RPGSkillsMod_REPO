@@ -11,13 +11,13 @@ internal class MinimoysSkill : Skill
     private float originalCrouchCameraPosition;
 
     private readonly float Duration = SkillConfig.Duration("Minimoys", 15f);
-    private readonly float SpeedMultiplier = SkillConfig.Float("Minimoys", "SpeedMultiplier", 3f, 1f, 10f, "Movement speed multiplier while shrunk.");
-    private readonly float SizeMultiplier = SkillConfig.Float("Minimoys", "SizeMultiplier", 1f / 3f, 0.1f, 1f, "Size multiplier while shrunk.");
+    private readonly float SpeedMultiplier = SkillConfig.Float("Minimoys", "SpeedMultiplier", 2f, 1f, 10f, "Movement speed multiplier while shrunk.");
+    private readonly float SizeMultiplier = SkillConfig.Float("Minimoys", "SizeMultiplier", 0.25f, 0.1f, 1f, "Size multiplier while shrunk.");
 
     public MinimoysSkill()
     {
         Name = "Minimoys";
-        Description = "Shrink down and run much faster.";
+        Description = "Shrink and run faster.";
         Cooldown = SkillConfig.Cooldown("Minimoys", 60f);
         ActiveDuration = Duration;
 

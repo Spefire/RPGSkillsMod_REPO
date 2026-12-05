@@ -12,7 +12,7 @@ internal class DruidSkill : Skill
     public DruidSkill()
     {
         Name = "Nature's Blessing";
-        Description = "Heal nearby allies within a small radius.";
+        Description = "Heals nearby allies.";
         Cooldown = SkillConfig.Cooldown("Druid", 45f);
 
         Properties.Add($"Radius: {Radius}m");

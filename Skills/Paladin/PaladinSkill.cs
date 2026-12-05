@@ -9,7 +9,7 @@ internal class PaladinSkill : Skill
     public PaladinSkill()
     {
         Name = "Divine Taunt";
-        Description = "Grants invulnerability, but forces nearby enemies to focus you.";
+        Description = "Invulnerable, but enemies target you.";
         Cooldown = SkillConfig.Cooldown("Paladin", 60f);
         ActiveDuration = Duration;
 

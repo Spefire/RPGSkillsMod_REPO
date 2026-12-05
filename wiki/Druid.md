@@ -2,7 +2,7 @@
 
 ## Nature's Blessing (Primary)
 
-> Heal nearby allies within a small radius.
+> Heals nearby allies.
 
 - **Cooldown:** 45s
 - **Radius:** 5m
@@ -14,7 +14,7 @@ don't consume a share of the pool.
 
 ## Raise Dead (Secondary)
 
-> Sacrifice your own health to revive yourself, or a fallen ally.
+> Sacrifice health to revive yourself or an ally.
 
 - **Cooldown:** 120s
 - **Health sacrificed:** 25

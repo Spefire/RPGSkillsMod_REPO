@@ -11,7 +11,7 @@ internal class MonkSkill : Skill
     public MonkSkill()
     {
         Name = "Shockwave";
-        Description = "Releases a powerful shockwave, stunning all nearby enemies.";
+        Description = "Stuns all nearby enemies.";
         Cooldown = SkillConfig.Cooldown("Monk", 75f);
         ActiveDuration = StunDuration;
 

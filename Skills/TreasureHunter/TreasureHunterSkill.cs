@@ -7,7 +7,7 @@ internal class TreasureHunterSkill : Skill
     public TreasureHunterSkill()
     {
         Name = "Treasure Sense";
-        Description = "Reveals valuable items around you.";
+        Description = "Reveals nearby valuables.";
         Cooldown = SkillConfig.Cooldown("TreasureHunter", 60f);
 
         Properties.Add($"Radius: {Radius}m");

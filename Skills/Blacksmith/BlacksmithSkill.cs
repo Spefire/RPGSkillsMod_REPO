@@ -8,7 +8,7 @@ internal class BlacksmithSkill : Skill
     public BlacksmithSkill()
     {
         Name = "Reinforce";
-        Description = "Makes the item you're currently holding unbreakable.";
+        Description = "Makes your held item unbreakable.";
         Cooldown = SkillConfig.Cooldown("Blacksmith", 90f);
     }
 

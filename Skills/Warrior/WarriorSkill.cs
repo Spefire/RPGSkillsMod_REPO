@@ -12,7 +12,7 @@ internal class WarriorSkill : Skill
     public WarriorSkill()
     {
         Name = "Berserk";
-        Description = "Increases your strength.";
+        Description = "Boosts your strength.";
         Cooldown = SkillConfig.Cooldown("Warrior", 90f);
         ActiveDuration = Duration;
 

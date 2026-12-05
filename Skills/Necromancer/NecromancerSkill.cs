@@ -9,7 +9,7 @@ internal class NecromancerSkill : Skill
     public NecromancerSkill()
     {
         Name = "Raise Dead";
-        Description = "Sacrifice your own health to revive yourself, or a fallen ally.";
+        Description = "Sacrifice health to revive yourself or an ally.";
         Cooldown = SkillConfig.Cooldown("Necromancer", 120f);
 
         Properties.Add($"Health sacrificed: {HealthSacrifice}");
