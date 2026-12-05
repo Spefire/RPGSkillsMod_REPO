@@ -34,7 +34,7 @@ the player casting the skill.
 |---|---|
 | `Paladin` | `Cooldown` (60), `Duration` (10), `Radius` (15) |
 | `Druid` | `Cooldown` (45), `Radius` (5), `Health` (50) |
-| `Scout` | `Cooldown` (60), `Duration` (15) |
+| `Scout` | `Cooldown` (60), `Duration` (15), `SpeedMultiplier` (2), `SizeMultiplier` (0.2) |
 | `Monk` | `Cooldown` (75), `Radius` (10), `Duration` (5, stun) |
 | `Blacksmith` | `Cooldown` (90) |
 | `Assassin` | `Cooldown` (60), `Duration` (15), `WingsLevel` (10) |
@@ -43,7 +43,7 @@ the player casting the skill.
 | `Warrior` | `Cooldown` (90), `Duration` (15), `StrengthLevels` (20) |
 | `TreasureHunter` | `Cooldown` (60), `Radius` (15) |
 | `Duplicator` | `Cooldown` (120) |
-| `Minimoys` | `Cooldown` (60), `Duration` (15), `SpeedMultiplier` (2), `SizeMultiplier` (0.25) |
+| `Teleporter` | `Cooldown` (60, after teleporting), `PlaceCooldown` (5, after placing the beacon) |
 | `Reloader` | `Cooldown` (45) |
 | `Grenadier` | `Cooldown` (90), `Grenades` (5) |
 

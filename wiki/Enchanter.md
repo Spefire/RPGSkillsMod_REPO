@@ -11,14 +11,14 @@ amount. Fails (without using the cooldown) if you aren't holding a valuable;
 equipment items (grenades, guns, upgrades...) can't be duplicated. In
 multiplayer the host must have the mod.
 
-## Minimoys (Secondary)
+## Teleportation (Secondary)
 
-> Shrink and run faster.
+> Place a beacon, then teleport to it.
 
-- **Cooldown:** 60s
-- **Duration:** 15s
-- **Speed:** x2
-- **Size:** x0.25
+- **Cooldown:** 5s after placing the beacon, 60s after teleporting
 
-Shrinks your size and collision to a quarter and doubles your movement speed for
-the duration. Other players with the mod see your model shrink too.
+The same key does both. The first press places a beacon where you stand,
+visible to every player with the mod. The next press teleports you back to it
+and removes it. Any held object is released first, and fall damage is reset.
+The beacon is removed when the level ends. It doesn't need the host to have
+the mod.

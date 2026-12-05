@@ -22,10 +22,10 @@ Install **RPGSkillsMod** from [Thunderstore](https://thunderstore.io/c/repo/p/Sp
 |---|---|
 | **Warrior** | Berserk, Predator Sense |
 | **Paladin** | Divine Taunt, Shockwave |
-| **Scout** | Best Runner, Treasure Sense |
+| **Scout** | Mini Runner, Treasure Sense |
 | **Druid** | Nature's Blessing, Raise Dead |
 | **Mage** | Phantom, Reinforce |
-| **Enchanter** | Duplicate, Minimoys |
+| **Enchanter** | Duplicate, Teleportation |
 | **Soldier** | Reload, KABOUM |
 
 Full effect descriptions, cooldowns, radius and durations for every skill are on the **[Wiki](https://thunderstore.io/c/repo/p/Spefire/RPGSkillsMod/wiki)**.

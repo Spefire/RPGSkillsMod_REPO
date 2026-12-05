@@ -8,7 +8,14 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 
 ## [Unreleased]
 
+### Changed
+* *Best Runner* (Scout) is now **Mini Runner**: on top of infinite stamina it shrinks you to a fifth of your size (`SizeMultiplier`, default 0.2) and doubles your speed (`SpeedMultiplier`, default 2). Both settings now live in the `Scout` config section.
+
+### Removed
+* The Enchanter's *Minimoys* skill, merged into the Scout's *Mini Runner*. Its `Minimoys` config section is no longer used.
+
 ### Added
+* New Enchanter skill **Teleportation**: the same key places a beacon, then teleports you back to it (visible to every player with the mod, removed at the end of the level). New `Teleporter` config section (`Cooldown` 60, `PlaceCooldown` 5).
 * *Phantom* now also grants **tumble wings** for its duration: while tumbling you can fly freely, with an unlimited wing gauge. Visible to every player. New `Assassin` > `WingsLevel` config (default 10).
 * *Predator Sense* now also marks **players in blue** on the map for every player, alongside the red enemy markers (each player sees their teammates, at any distance).
 

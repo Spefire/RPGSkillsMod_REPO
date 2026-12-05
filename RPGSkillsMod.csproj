@@ -100,8 +100,9 @@
     <Compile Include="Skills\Duplicator\DuplicatorSkill.cs" />
     <Compile Include="Skills\Grenadier\GrenadierSkill.cs" />
     <Compile Include="Skills\Grenadier\GrenadierSalvoRelay.cs" />
-    <Compile Include="Skills\Minimoys\MinimoysSkill.cs" />
-    <Compile Include="Skills\Minimoys\MinimoysScaleRelay.cs" />
+    <Compile Include="Skills\Teleporter\TeleportSkill.cs" />
+    <Compile Include="Skills\Teleporter\TeleportBeaconRelay.cs" />
+    <Compile Include="Skills\Scout\ScoutScaleRelay.cs" />
     <Compile Include="Skills\Reloader\ReloaderSkill.cs" />
     <Compile Include="Skills\Druid\DruidSkill.cs" />
     <Compile Include="Skills\Monk\MonkSkill.cs" />

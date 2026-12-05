@@ -2,7 +2,7 @@ using HarmonyLib;
 using Photon.Pun;
 using UnityEngine;
 
-internal class MinimoysScaleRelay : MonoBehaviour
+internal class ScoutScaleRelay : MonoBehaviour
 {
     private const float MinScale = 0.1f;
 
@@ -42,11 +42,11 @@ internal class MinimoysScaleRelay : MonoBehaviour
 }
 
 [HarmonyPatch(typeof(PlayerAvatar), "Awake")]
-internal static class MinimoysScaleRelayPatch
+internal static class ScoutScaleRelayPatch
 {
     private static void Postfix(PlayerAvatar __instance)
     {
-        if (__instance.GetComponent<MinimoysScaleRelay>() == null)
-            __instance.gameObject.AddComponent<MinimoysScaleRelay>();
+        if (__instance.GetComponent<ScoutScaleRelay>() == null)
+            __instance.gameObject.AddComponent<ScoutScaleRelay>();
     }
 }

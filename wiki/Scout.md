@@ -1,13 +1,17 @@
 # Scout
 
-## Best Runner (Primary)
+## Mini Runner (Primary)
 
-> Infinite stamina.
+> Infinite stamina, shrink and run faster.
 
 - **Cooldown:** 60s
 - **Duration:** 15s
+- **Speed:** x2
+- **Size:** x0.2
 
-Keeps your stamina full for the duration, letting you sprint without limit.
+Keeps your stamina full, shrinks your size and collision to a fifth and doubles
+your movement speed for the duration. Other players with the mod see your model
+shrink too.
 
 ## Treasure Sense (Secondary)
 

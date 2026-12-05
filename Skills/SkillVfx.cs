@@ -110,6 +110,60 @@ internal static class SkillVfx
         Object.Destroy(existing.gameObject);
     }
 
+    public static ParticleSystem CreateBeaconEffect(Vector3 position, PlayerClass playerClass)
+    {
+        GameObject template = AssetManager.instance != null ? AssetManager.instance.prefabTeleportEffect : null;
+        if (template == null)
+            return null;
+
+        ParticleSystem source = template.GetComponentInChildren<ParticleSystem>();
+        if (source == null)
+            return null;
+
+        ParticleSystem effect = Object.Instantiate(source, position + Vector3.up * 0.1f, Quaternion.identity);
+        effect.gameObject.name = "RPG_Beacon";
+
+        Color lightColor = LightColors.TryGetValue(playerClass, out Color mappedLight) ? mappedLight : DefaultLightColor;
+
+        ParticleSystem.ShapeModule shape = effect.shape;
+        shape.scale = new Vector3(0.4f, 0.1f, 0.4f);
+
+        ParticleSystem.EmissionModule emission = effect.emission;
+        emission.rateOverTime = 30f;
+
+        foreach (ParticleSystem ps in effect.GetComponentsInChildren<ParticleSystem>(true))
+        {
+            ParticleSystem.MainModule main = ps.main;
+            main.startColor = Color.white;
+            main.loop = true;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(0.5f, 1.5f);
+
+            ParticleSystem.ColorOverLifetimeModule colorOverLifetime = ps.colorOverLifetime;
+            if (colorOverLifetime.enabled)
+                colorOverLifetime.enabled = false;
+
+            ParticleSystem.ColorBySpeedModule colorBySpeed = ps.colorBySpeed;
+            if (colorBySpeed.enabled)
+                colorBySpeed.enabled = false;
+
+            ParticleSystem.LightsModule lights = ps.lights;
+            if (lights.enabled && lights.light != null)
+            {
+                Light lightTemplate = Object.Instantiate(lights.light, effect.transform);
+                lightTemplate.gameObject.name = "RPG_BeaconLight";
+                lightTemplate.color = lightColor;
+                lightTemplate.enabled = false;
+
+                lights.light = lightTemplate;
+                lights.useParticleColor = false;
+            }
+        }
+
+        effect.Play(withChildren: true);
+
+        return effect;
+    }
+
     public static void PlayShockwaveEffect(Vector3 position, PlayerClass playerClass, float radius, float duration = 1.2f)
     {
         GameObject template = AssetManager.instance != null ? AssetManager.instance.prefabTeleportEffect : null;
