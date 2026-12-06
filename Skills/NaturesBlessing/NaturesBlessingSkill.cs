@@ -15,8 +15,8 @@ internal class NaturesBlessingSkill : Skill
         Description = "Heals nearby allies.";
         Cooldown = SkillConfig.Cooldown("NaturesBlessing", 30f);
 
-        Properties.Add($"Radius: {Radius}m");
-        Properties.Add($"Total health: {Health}");
+        AddProperty("Radius: {0}m", Radius);
+        AddProperty("Total health: {0}", Health);
     }
 
     public override bool Execute()

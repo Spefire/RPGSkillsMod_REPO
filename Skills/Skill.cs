@@ -2,9 +2,28 @@ using System.Collections.Generic;
 
 public class Skill
 {
-    public string Name { get; set; }
-    public string Description { get; set; }
-    public List<string> Properties { get; set; }
+    private readonly List<KeyValuePair<string, object[]>> properties = new List<KeyValuePair<string, object[]>>();
+    private string name;
+    private string description;
+
+    public string Name
+    {
+        get { return Loc.Tr(name); }
+        set { name = value; }
+    }
+
+    public string Description
+    {
+        get { return Loc.Tr(description); }
+        set { description = value; }
+    }
+
+    public string LogName { get { return name; } }
+
+    public List<string> Properties
+    {
+        get { return properties.ConvertAll(p => Loc.Format(p.Key, p.Value)); }
+    }
 
     public float Cooldown { get; set; }
 
@@ -14,8 +33,12 @@ public class Skill
     {
         Name = "No skill";
         Description = "";
-        Properties = new List<string>();
         Cooldown = 0f;
+    }
+
+    protected void AddProperty(string template, params object[] args)
+    {
+        properties.Add(new KeyValuePair<string, object[]>(template, args));
     }
 
     public virtual bool Execute() { return true; }
@@ -26,7 +49,7 @@ public class Skill
 
     protected bool Fail(string reason)
     {
-        Plugin.Log.LogWarning($"{Name} skill failed: {reason}.");
+        Plugin.Log.LogWarning($"{LogName} skill failed: {reason}.");
         return false;
     }
 }

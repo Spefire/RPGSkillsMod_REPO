@@ -19,9 +19,9 @@ internal class MiniRunnerSkill : Skill
         Cooldown = SkillConfig.Cooldown("MiniRunner", 60f);
         ActiveDuration = Duration;
 
-        Properties.Add($"Speed levels: +{SpeedLevels}");
-        Properties.Add($"Size: x{SizeMultiplier:0.##}");
-        Properties.Add($"Duration: {Duration}s");
+        AddProperty("Speed levels: +{0}", SpeedLevels);
+        AddProperty("Size: x{0:0.##}", SizeMultiplier);
+        AddProperty("Duration: {0}s", Duration);
     }
 
     public override bool Execute()

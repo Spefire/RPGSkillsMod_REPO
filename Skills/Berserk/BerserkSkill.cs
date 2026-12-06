@@ -8,7 +8,7 @@ internal class BerserkSkill : Skill
 
     private readonly PlayerScale scale = new PlayerScale();
     private readonly int StrengthLevels = SkillConfig.Int("Berserk", "StrengthLevels", 20, 1, 100, "Grab and throw strength levels granted.");
-    private readonly float SizeMultiplier = SkillConfig.Float("Berserk", "SizeMultiplier", 1.25f, 1f, 2f, "Size multiplier while berserk.");
+    private readonly float SizeMultiplier = SkillConfig.Float("Berserk", "SizeMultiplier", 1.5f, 1f, 2f, "Size multiplier while berserk.");
     private readonly float Duration = SkillConfig.Duration("Berserk", 15f);
 
     public BerserkSkill()
@@ -18,9 +18,9 @@ internal class BerserkSkill : Skill
         Cooldown = SkillConfig.Cooldown("Berserk", 30f);
         ActiveDuration = Duration;
 
-        Properties.Add($"Strength levels: +{StrengthLevels}");
-        Properties.Add($"Size: x{SizeMultiplier:0.##}");
-        Properties.Add($"Duration: {Duration}s");
+        AddProperty("Strength levels: +{0}", StrengthLevels);
+        AddProperty("Size: x{0:0.##}", SizeMultiplier);
+        AddProperty("Duration: {0}s", Duration);
     }
 
     public override bool Execute()

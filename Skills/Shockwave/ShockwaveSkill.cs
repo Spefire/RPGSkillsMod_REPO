@@ -15,8 +15,8 @@ internal class ShockwaveSkill : Skill
         Cooldown = SkillConfig.Cooldown("Shockwave", 60f);
         ActiveDuration = StunDuration;
 
-        Properties.Add($"Radius: {Radius}m");
-        Properties.Add($"Stun duration: {StunDuration}s");
+        AddProperty("Radius: {0}m", Radius);
+        AddProperty("Stun duration: {0}s", StunDuration);
     }
 
     public override bool Execute()

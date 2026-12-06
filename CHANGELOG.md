@@ -12,7 +12,7 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 * *Best Runner* is now **Mini Runner**: also shrinks you (`SizeMultiplier`, 0.25) and adds sprint speed (`SpeedLevels`, 3).
 * *Duplicate* is now **Transmutation**: costs health (1 per $500 of value).
 * *Kaboum* (formerly KABOUM): 3 grenades by default, explode on impact.
-* *Berserk* also enlarges you (`SizeMultiplier`, 1.25).
+* *Berserk* also enlarges you (`SizeMultiplier`, 1.5).
 * *Transmutation* can kill you if it costs exactly all your health.
 * Failed skills now log a warning in the console with the reason.
 * *Reload* recharges one battery bar per use.

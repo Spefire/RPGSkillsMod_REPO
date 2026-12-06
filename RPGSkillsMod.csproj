@@ -68,6 +68,9 @@
     <Reference Include="Unity.TextMeshPro">
       <HintPath>$(GamePath)\REPO_Data\Managed\Unity.TextMeshPro.dll</HintPath>
     </Reference>
+    <Reference Include="Unity.Localization">
+      <HintPath>$(GamePath)\REPO_Data\Managed\Unity.Localization.dll</HintPath>
+    </Reference>
     <Reference Include="UnityEngine">
       <HintPath>$(GamePath)\REPO_Data\Managed\UnityEngine.dll</HintPath>
     </Reference>
@@ -129,6 +132,7 @@
     <Compile Include="UIs\HudGuard.cs" />
     <Compile Include="UIs\SkillUI.cs" />
     <Compile Include="InputGuard.cs" />
+    <Compile Include="Localization.cs" />
     <Compile Include="ModNetwork.cs" />
     <Compile Include="PluginEnums.cs" />
     <Compile Include="UIs\ClassUI.cs" />

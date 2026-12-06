@@ -128,13 +128,13 @@ internal static class SkillUI
         lobbyProperties = CreateText(skillUI.transform, "Properties", "", new Vector2(0, -110), 10, Color.green);
 
         levelCooldown = CreateText(skillUI.transform, "Cooldown", "", new Vector2(0, -85), 16, Color.white);
-        levelKey = CreateText(skillUI.transform, "Key", Plugin.SkillKey.Value.ToString() + " to use", new Vector2(0, -105), 16, Color.grey);
+        levelKey = CreateText(skillUI.transform, "Key", "", new Vector2(0, -105), 16, Color.grey);
 
         lobbyDescription2 = CreateText(skillUI2.transform, "Description", "", new Vector2(0, -85), 16, Color.white);
         lobbyProperties2 = CreateText(skillUI2.transform, "Properties", "", new Vector2(0, -110), 10, Color.green);
 
         levelCooldown2 = CreateText(skillUI2.transform, "Cooldown", "", new Vector2(0, -85), 16, Color.white);
-        levelKey2 = CreateText(skillUI2.transform, "Key", Plugin.SkillKey2.Value.ToString() + " to use", new Vector2(0, -105), 16, Color.grey);
+        levelKey2 = CreateText(skillUI2.transform, "Key", "", new Vector2(0, -105), 16, Color.grey);
 
         RefreshLevel();
     }
@@ -147,7 +147,7 @@ internal static class SkillUI
 
         List<string> properties = new List<string>(skill.Properties)
         {
-            $"Cooldown: {skill.Cooldown:0}s"
+            Loc.Format("Cooldown: {0:0}s", skill.Cooldown)
         };
 
         lobbyProperties.text = string.Join("\n", properties.ConvertAll(p => $"• {p}"));
@@ -158,7 +158,7 @@ internal static class SkillUI
 
         List<string> properties2 = new List<string>(skill2.Properties)
         {
-            $"Cooldown: {skill2.Cooldown:0}s"
+            Loc.Format("Cooldown: {0:0}s", skill2.Cooldown)
         };
 
         lobbyProperties2.text = string.Join("\n", properties2.ConvertAll(p => $"• {p}"));
@@ -168,34 +168,36 @@ internal static class SkillUI
     {
         Skill skill = SkillDatabase.Get(Plugin.SelectedClass, SkillSlot.Primary);
         skillText.text = skill.Name;
+        levelKey.text = Loc.Format("{0} to use", Plugin.SkillKey.Value);
 
         if (SkillManager.IsReady(SkillSlot.Primary))
         {
             levelKey.gameObject.SetActive(true);
             levelCooldown.color = Color.green;
-            levelCooldown.text = "READY";
+            levelCooldown.text = Loc.Tr("READY");
         }
         else
         {
             levelKey.gameObject.SetActive(false);
             levelCooldown.color = Color.white;
-            levelCooldown.text = $"{SkillManager.RemainingCooldown(SkillSlot.Primary):0}s remaining...";
+            levelCooldown.text = Loc.Format("{0:0}s remaining...", SkillManager.RemainingCooldown(SkillSlot.Primary));
         }
 
         Skill skill2 = SkillDatabase.Get(Plugin.SelectedClass, SkillSlot.Secondary);
         skillText2.text = skill2.Name;
+        levelKey2.text = Loc.Format("{0} to use", Plugin.SkillKey2.Value);
 
         if (SkillManager.IsReady(SkillSlot.Secondary))
         {
             levelKey2.gameObject.SetActive(true);
             levelCooldown2.color = Color.green;
-            levelCooldown2.text = "READY";
+            levelCooldown2.text = Loc.Tr("READY");
         }
         else
         {
             levelKey2.gameObject.SetActive(false);
             levelCooldown2.color = Color.white;
-            levelCooldown2.text = $"{SkillManager.RemainingCooldown(SkillSlot.Secondary):0}s remaining...";
+            levelCooldown2.text = Loc.Format("{0:0}s remaining...", SkillManager.RemainingCooldown(SkillSlot.Secondary));
         }
     }
 

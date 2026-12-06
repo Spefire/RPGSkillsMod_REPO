@@ -13,8 +13,8 @@ internal class PhantomSkill : Skill
         Cooldown = SkillConfig.Cooldown("Phantom", 60f);
         ActiveDuration = Duration;
 
-        Properties.Add($"Duration: {Duration}s");
-        Properties.Add($"Wings level: {WingsLevel}");
+        AddProperty("Duration: {0}s", Duration);
+        AddProperty("Wings level: {0}", WingsLevel);
     }
 
     public override bool Execute()

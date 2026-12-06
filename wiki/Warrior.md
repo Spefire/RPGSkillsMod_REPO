@@ -7,7 +7,7 @@
 - **Cooldown:** 30s
 - **Duration:** 15s
 - **Strength levels:** +20 (grab & throw strength)
-- **Size:** x1.25
+- **Size:** x1.5
 
 Temporarily upgrades your grab and throw strength using the same mechanism
 as the in-game shop strength upgrades, and enlarges your size and collision.

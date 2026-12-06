@@ -11,7 +11,7 @@ internal class KaboumSkill : Skill
         Description = "Launches a grenade volley. Hurts allies too.";
         Cooldown = SkillConfig.Cooldown("Kaboum", 60f);
 
-        Properties.Add($"Grenades: {GrenadeCount}");
+        AddProperty("Grenades: {0}", GrenadeCount);
     }
 
     public override bool Execute()

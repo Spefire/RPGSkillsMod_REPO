@@ -12,7 +12,7 @@ internal class DivineTauntSkill : Skill
         Cooldown = SkillConfig.Cooldown("DivineTaunt", 60f);
         ActiveDuration = Duration;
 
-        Properties.Add($"Duration: {Duration}s");
+        AddProperty("Duration: {0}s", Duration);
     }
 
     public override bool Execute()

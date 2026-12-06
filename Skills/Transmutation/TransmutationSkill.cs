@@ -12,7 +12,7 @@ internal class TransmutationSkill : Skill
         Description = "Sacrifice health to copy the valuable you're holding.";
         Cooldown = SkillConfig.Cooldown("Transmutation", 180f);
 
-        Properties.Add($"Health cost: 1 per ${DollarsPerHealth}");
+        AddProperty("Health cost: 1 per ${0}", DollarsPerHealth);
     }
 
     public override bool Execute()

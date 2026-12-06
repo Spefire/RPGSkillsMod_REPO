@@ -32,6 +32,7 @@ internal static class ClassUI
         if (classUI == null)
             CreateUI();
 
+        Refresh();
         if (HudGuard.IsGameOverlayActive)
         {
             classUI.SetActive(false);
@@ -152,9 +153,9 @@ internal static class ClassUI
         if (classText == null)
             return;
 
-        classText.text = Plugin.SelectedClass == PlayerClass.None
+        classText.text = Loc.Tr(Plugin.SelectedClass == PlayerClass.None
             ? "No class"
-            : Plugin.SelectedClass.ToString();
+            : Plugin.SelectedClass.ToString());
     }
 
     private static void PreviousClass()

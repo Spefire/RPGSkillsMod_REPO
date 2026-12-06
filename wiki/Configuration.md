@@ -40,7 +40,7 @@ the player casting the skill.
 | `Phantom` | `Cooldown` (60), `Duration` (15), `WingsLevel` (10) |
 | `RaiseDead` | `Cooldown` (180) |
 | `PredatorSense` | `Cooldown` (60), `Duration` (15) | |
-| `Berserk` | `Cooldown` (30), `Duration` (15), `StrengthLevels` (20), `SizeMultiplier` (1.25) |
+| `Berserk` | `Cooldown` (30), `Duration` (15), `StrengthLevels` (20), `SizeMultiplier` (1.5) |
 | `TreasureSense` | `Cooldown` (30) |
 | `Transmutation` | `Cooldown` (180), `DollarsPerHealth` (500) |
 | `Teleportation` | `Cooldown` (30, after teleporting), `PlaceCooldown` (5, after placing the beacon) |

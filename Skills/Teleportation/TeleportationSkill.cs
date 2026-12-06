@@ -18,7 +18,7 @@ internal class TeleportationSkill : Skill
         Description = "Place a beacon, then teleport to it.";
         Cooldown = TeleportCooldown;
 
-        Properties.Add($"Place cooldown: {PlaceCooldown:0}s");
+        AddProperty("Place cooldown: {0:0}s", PlaceCooldown);
     }
 
     public override bool Execute()

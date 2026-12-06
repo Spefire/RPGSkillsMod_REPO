@@ -13,7 +13,7 @@ internal class PredatorSenseSkill : Skill
         Cooldown = SkillConfig.Cooldown("PredatorSense", 60f);
         ActiveDuration = Duration;
 
-        Properties.Add($"Duration: {Duration}s");
+        AddProperty("Duration: {0}s", Duration);
     }
 
     public override bool Execute()

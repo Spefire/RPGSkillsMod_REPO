@@ -48,7 +48,7 @@ internal static class SkillManager
         if (!skill.Execute())
             return false;
 
-        Plugin.Log.LogInfo($"Using skill : {skill.Name}");
+        Plugin.Log.LogInfo($"Using skill : {skill.LogName}");
         AnnounceSkillInChat(skill);
 
         if (slot == SkillSlot.Primary)
@@ -90,7 +90,7 @@ internal static class SkillManager
             }
             catch (Exception ex)
             {
-                Plugin.Log.LogWarning($"Failed to cancel skill {skill.Name}: {ex}");
+                Plugin.Log.LogWarning($"Failed to cancel skill {skill.LogName}: {ex}");
             }
         }
     }
