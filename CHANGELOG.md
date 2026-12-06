@@ -6,7 +6,7 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 
 ---
 
-## [Unreleased]
+## [3.0.0] - Skills rebalance
 
 ### Changed
 * *Best Runner* is now **Mini Runner**: also shrinks you (`SizeMultiplier`, 0.25) and adds sprint speed (`SpeedLevels`, 3).

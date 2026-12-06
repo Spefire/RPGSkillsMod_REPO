@@ -3,7 +3,7 @@
 Adds RPG classes to R.E.P.O., each with 2 unique active skills.
 
 ![Status](https://img.shields.io/badge/Status-Testing-orange)
-![Version](https://img.shields.io/badge/Version-2.1.2-blue)
+![Version](https://img.shields.io/badge/Version-3.0.0-blue)
 
 ## Features
 
