@@ -18,7 +18,8 @@ In multiplayer the host must have the mod.
 - **Grenades:** 3
 
 Throws a quick salvo of armed explosive grenades in the direction you're
-looking, each with a short random fuse.
+looking. Each grenade explodes on its first impact, or when its short random
+fuse runs out.
 
 > **Warning:** the explosions hurt everyone, you and your teammates included.
 > In multiplayer the host must have the mod.

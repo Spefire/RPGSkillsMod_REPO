@@ -88,10 +88,37 @@ internal class GrenadierSalvoRelay : MonoBehaviour
             yield break;
 
         grenade.SetActivator(caster);
-        grenade.tickTime = Random.Range(2f, 3f);
+        grenade.tickTime = Random.Range(1f, 2f);
         toggle.ToggleItem(true, caster.photonView.ViewID);
 
-        body.AddForce(direction * Random.Range(7f, 11f), ForceMode.Impulse);
+        body.AddForce(direction * Random.Range(5f, 8f), ForceMode.Impulse);
+
+        grenadeObject.AddComponent<GrenadeImpactDetonator>().Init(grenade);
+    }
+}
+
+// Detonates a thrown grenade on its first impact instead of waiting for the fuse.
+internal class GrenadeImpactDetonator : MonoBehaviour
+{
+    private const float ArmDelay = 0.15f;
+
+    private ItemGrenade grenade;
+    private float armTime;
+
+    public void Init(ItemGrenade itemGrenade)
+    {
+        grenade = itemGrenade;
+        armTime = Time.time + ArmDelay;
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (grenade == null || Time.time < armTime || collision.collider.GetComponentInParent<ItemGrenade>() != null)
+            return;
+
+        // The grenade's own Update ends the tick on the next frame once tickTime is elapsed.
+        grenade.tickTime = 0f;
+        Destroy(this);
     }
 }
 

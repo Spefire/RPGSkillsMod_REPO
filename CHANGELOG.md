@@ -11,6 +11,7 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 ### Changed
 * *Best Runner* (Scout) is now **Mini Runner**: on top of infinite stamina it shrinks you to a quarter of your size (`SizeMultiplier`, default 0.25) and adds sprint speed levels like the shop upgrade (`SpeedLevels`, default 4). Both settings now live in the `Scout` config section.
 * *KABOUM* now throws 3 grenades by default, and *Duplicate*'s cooldown is now 180s.
+* *KABOUM* grenades now explode on impact (the fuse remains as a fallback).
 
 ### Fixed
 * *Raise Dead*: the Druid's green cast effect no longer stays on forever after reviving yourself.
