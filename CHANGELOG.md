@@ -13,6 +13,8 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 * *Duplicate* is now **Transmutation**: costs health (1 per $500 of value).
 * *Kaboum* (formerly KABOUM): 3 grenades by default, explode on impact.
 * *Berserk* also enlarges you (`SizeMultiplier`, 1.25).
+* *Transmutation* can kill you if it costs exactly all your health.
+* Failed skills now log a warning in the console with the reason.
 * *Reload* recharges one battery bar per use.
 * *Raise Dead* no longer costs health.
 * *Treasure Sense* reveals valuables in your room.

@@ -15,9 +15,8 @@ internal class RaiseDeadSkill : Skill
     {
         bool revived = ReviveSelfOrHeldAlly();
 
-        Plugin.Log.LogInfo(revived
-            ? "Raise Dead skill used."
-            : "Raise Dead skill failed: not downed and not holding a dead ally's head.");
+        if (revived)
+            Plugin.Log.LogInfo("Raise Dead skill used.");
 
         return revived;
     }
@@ -29,7 +28,7 @@ internal class RaiseDeadSkill : Skill
         PlayerAvatar target = FindReviveTarget(caster);
 
         if (target == null)
-            return false;
+            return Fail("not downed and not holding a dead ally's head");
 
         if (SemiFunc.IsMultiplayer() && !ModNetwork.EnsureHostHasMod())
             return false;

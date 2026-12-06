@@ -18,10 +18,7 @@ internal class TransmutationSkill : Skill
     public override bool Execute()
     {
         if (!TransmuteHeldItem())
-        {
-            Plugin.Log.LogInfo("Transmutation skill failed: no valuable held, not enough health, or the host can't relay it.");
             return false;
-        }
 
         Plugin.Log.LogInfo("Transmutation skill used.");
 
@@ -34,18 +31,19 @@ internal class TransmutationSkill : Skill
         Transform heldTransform = caster.physGrabber.grabbedObjectTransform;
 
         if (heldTransform == null)
-            return false;
+            return Fail("no item held");
 
         PhysGrabObjectRelay relay = heldTransform.GetComponent<PhysGrabObjectRelay>();
 
         if (relay == null || !relay.CanDuplicate())
-            return false;
+            return Fail("held item isn't a valuable");
 
         float value = Traverse.Create(heldTransform.GetComponent<ValuableObject>()).Field("dollarValueOriginal").GetValue<float>();
         int cost = Mathf.CeilToInt(value / DollarsPerHealth);
+        int health = Traverse.Create(caster.playerHealth).Field("health").GetValue<int>();
 
-        if (Traverse.Create(caster.playerHealth).Field("health").GetValue<int>() <= cost)
-            return false;
+        if (health < cost)
+            return Fail($"not enough health (cost {cost}, have {health})");
 
         bool duplicated = SemiFunc.IsMultiplayer()
             ? ModNetwork.TryRpcToMaster(relay.GetComponent<PhotonView>(), nameof(PhysGrabObjectRelay.DuplicateRPC))

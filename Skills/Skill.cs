@@ -23,4 +23,10 @@ public class Skill
     public virtual void Update() { }
 
     public virtual void Cancel() { }
+
+    protected bool Fail(string reason)
+    {
+        Plugin.Log.LogWarning($"{Name} skill failed: {reason}.");
+        return false;
+    }
 }

@@ -15,10 +15,7 @@ internal class ReinforceSkill : Skill
     public override bool Execute()
     {
         if (!ReinforceHeldItem())
-        {
-            Plugin.Log.LogInfo("Reinforce skill failed: no item held, or the host can't relay it.");
             return false;
-        }
 
         Plugin.Log.LogInfo("Reinforce skill used.");
 
@@ -30,12 +27,12 @@ internal class ReinforceSkill : Skill
         Transform heldTransform = PlayerAvatar.instance.physGrabber.grabbedObjectTransform;
 
         if (heldTransform == null)
-            return false;
+            return Fail("no item held");
 
         PhysGrabObject heldObject = heldTransform.GetComponent<PhysGrabObject>();
 
         if (heldObject == null)
-            return false;
+            return Fail("held item can't be reinforced");
 
         if (!SemiFunc.IsMultiplayer())
         {

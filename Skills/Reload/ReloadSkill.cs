@@ -13,10 +13,7 @@ internal class ReloadSkill : Skill
     public override bool Execute()
     {
         if (!ReloadHeldItem())
-        {
-            Plugin.Log.LogInfo("Reload skill failed: no rechargeable item held, or the host can't relay it.");
             return false;
-        }
 
         Plugin.Log.LogInfo("Reload skill used.");
 
@@ -28,12 +25,12 @@ internal class ReloadSkill : Skill
         Transform heldTransform = PlayerAvatar.instance.physGrabber.grabbedObjectTransform;
 
         if (heldTransform == null)
-            return false;
+            return Fail("no item held");
 
         PhysGrabObjectRelay relay = heldTransform.GetComponent<PhysGrabObjectRelay>();
 
         if (relay == null || !relay.CanRecharge())
-            return false;
+            return Fail("held item can't be recharged or is already full");
 
         if (!SemiFunc.IsMultiplayer())
         {

@@ -23,7 +23,8 @@ internal class NaturesBlessingSkill : Skill
     {
         bool healed = HealNearbyPlayers();
 
-        Plugin.Log.LogInfo(healed ? "Nature's Blessing skill used." : "Nature's Blessing skill failed.");
+        if (healed)
+            Plugin.Log.LogInfo("Nature's Blessing skill used.");
 
         return healed;
     }
@@ -58,7 +59,7 @@ internal class NaturesBlessingSkill : Skill
         }
 
         if (needsHeal.Count == 0)
-            return false;
+            return Fail("nobody nearby needs healing");
 
         int pool = Health;
         Dictionary<PlayerAvatar, int> healAmounts = new Dictionary<PlayerAvatar, int>();
@@ -87,7 +88,7 @@ internal class NaturesBlessingSkill : Skill
         }
 
         if (healAmounts.Count == 0)
-            return false;
+            return Fail("nobody nearby needs healing");
 
         bool needsRelay = SemiFunc.IsMultiplayer() && !PhotonNetwork.IsMasterClient;
 

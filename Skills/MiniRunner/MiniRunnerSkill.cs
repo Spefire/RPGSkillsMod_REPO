@@ -55,8 +55,11 @@ internal class MiniRunnerSkill : Skill
 
     private bool Activate()
     {
-        if (active || !scale.Apply(SizeMultiplier))
-            return false;
+        if (active)
+            return Fail("already active");
+
+        if (!scale.Apply(SizeMultiplier))
+            return Fail("player collision not found");
 
         active = true;
         timer = Duration;

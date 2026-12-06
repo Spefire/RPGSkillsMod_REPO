@@ -26,10 +26,10 @@ internal class TeleportationSkill : Skill
         PlayerAvatar avatar = PlayerAvatar.instance;
 
         if (avatar == null || PlayerController.instance == null)
-            return false;
+            return Fail("player not found");
 
         if (Traverse.Create(avatar).Field("deadSet").GetValue<bool>() || Traverse.Create(avatar).Field("isDisabled").GetValue<bool>())
-            return false;
+            return Fail("player is dead or disabled");
 
         if (!beaconPlaced)
             return PlaceBeacon();

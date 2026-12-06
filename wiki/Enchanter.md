@@ -9,7 +9,7 @@
 
 Spawns a copy of the valuable you're holding just above it, worth the same
 amount. Fails (without using the cooldown) if you aren't holding a valuable,
-or if you don't have more health than the cost; equipment items (grenades,
+or if your health is below the cost (paying exactly all your health kills you); equipment items (grenades,
 guns, upgrades...) can't be copied. In multiplayer the host must have the mod.
 
 ## Teleportation (Secondary)

@@ -20,7 +20,7 @@ internal class KaboumSkill : Skill
         Camera view = Camera.main;
 
         if (caster == null || view == null)
-            return false;
+            return Fail("player or camera not found");
 
         Vector3 origin = view.transform.position;
         Vector3 direction = view.transform.forward;
