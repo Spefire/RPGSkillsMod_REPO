@@ -4,8 +4,8 @@
 
 > Heals nearby allies.
 
-- **Cooldown:** 45s
-- **Radius:** 5m
+- **Cooldown:** 30s
+- **Radius:** 10m
 - **Total health pool:** 50
 
 Heals you and any ally within range, sharing a fixed pool of 50 health
@@ -14,11 +14,9 @@ don't consume a share of the pool.
 
 ## Raise Dead (Secondary)
 
-> Sacrifice health to revive yourself or an ally.
+> Revive yourself or an ally.
 
-- **Cooldown:** 120s
-- **Health sacrificed:** 25
+- **Cooldown:** 180s
 
 Revives yourself if downed, or revives a fallen ally whose severed head
-you're physically holding. Reviving an ally costs you some of your own
-health; reviving yourself is free.
+you're physically holding.

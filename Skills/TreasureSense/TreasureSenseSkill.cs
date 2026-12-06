@@ -1,41 +1,48 @@
+using HarmonyLib;
 using UnityEngine;
 
 internal class TreasureSenseSkill : Skill
 {
-    private readonly float Radius = SkillConfig.Radius("TreasureSense", 15f);
-
     public TreasureSenseSkill()
     {
         Name = "Treasure Sense";
-        Description = "Reveals nearby valuables.";
-        Cooldown = SkillConfig.Cooldown("TreasureSense", 60f);
-
-        Properties.Add($"Radius: {Radius}m");
+        Description = "Reveals valuables in your room.";
+        Cooldown = SkillConfig.Cooldown("TreasureSense", 30f);
     }
 
     public override bool Execute()
     {
-        RevealNearbyValuables();
+        RevealRoomValuables();
 
         Plugin.Log.LogInfo("Treasure Sense skill used.");
 
         return true;
     }
 
-    private void RevealNearbyValuables()
+    private void RevealRoomValuables()
     {
-        PlayerAvatar caster = PlayerAvatar.instance;
+        RoomVolumeCheck casterRooms = PlayerAvatar.instance.RoomVolumeCheck;
 
         foreach (ValuableObject valuable in Object.FindObjectsByType<ValuableObject>(FindObjectsSortMode.None))
         {
-            float distance = Vector3.Distance(
-                valuable.transform.position,
-                caster.transform.position);
+            RoomVolumeCheck valuableRooms = Traverse.Create(valuable).Field("roomVolumeCheck").GetValue<RoomVolumeCheck>();
 
-            if (distance > Radius)
-                continue;
-
-            valuable.Discover(ValuableDiscoverGraphic.State.Discover);
+            if (SharesRoom(casterRooms, valuableRooms))
+                valuable.Discover(ValuableDiscoverGraphic.State.Discover);
         }
+    }
+
+    private static bool SharesRoom(RoomVolumeCheck a, RoomVolumeCheck b)
+    {
+        if (a == null || b == null)
+            return false;
+
+        foreach (RoomVolume room in a.CurrentRooms)
+        {
+            if (b.CurrentRooms.Contains(room))
+                return true;
+        }
+
+        return false;
     }
 }

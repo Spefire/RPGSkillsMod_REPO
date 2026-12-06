@@ -2,11 +2,11 @@
 
 ## Reload (Primary)
 
-> Recharges your held item.
+> Recharges one battery bar of your held item.
 
-- **Cooldown:** 45s
+- **Cooldown:** 30s
 
-Refills the battery of the item you're holding. Fails (without using the
+Refills one battery bar of the item you're holding. Fails (without using the
 cooldown) if you aren't holding a rechargeable item, or if it's already full.
 In multiplayer the host must have the mod.
 
@@ -14,7 +14,7 @@ In multiplayer the host must have the mod.
 
 > Launches a grenade volley. Hurts allies too.
 
-- **Cooldown:** 90s
+- **Cooldown:** 60s
 - **Grenades:** 3
 
 Throws a quick salvo of armed explosive grenades in the direction you're

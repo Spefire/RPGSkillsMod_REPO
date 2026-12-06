@@ -4,15 +4,11 @@ using UnityEngine;
 
 internal class RaiseDeadSkill : Skill
 {
-    private readonly int HealthSacrifice = SkillConfig.Int("RaiseDead", "HealthSacrifice", 25, 0, 1000, "Health sacrificed by the caster.");
-
     public RaiseDeadSkill()
     {
         Name = "Raise Dead";
-        Description = "Sacrifice health to revive yourself or an ally.";
-        Cooldown = SkillConfig.Cooldown("RaiseDead", 120f);
-
-        Properties.Add($"Health sacrificed: {HealthSacrifice}");
+        Description = "Revive yourself or an ally.";
+        Cooldown = SkillConfig.Cooldown("RaiseDead", 180f);
     }
 
     public override bool Execute()
@@ -37,8 +33,6 @@ internal class RaiseDeadSkill : Skill
 
         if (SemiFunc.IsMultiplayer() && !ModNetwork.EnsureHostHasMod())
             return false;
-
-        caster.playerHealth.Hurt(HealthSacrifice, false, -1, false);
 
         ReviveTarget(target);
 

@@ -6,8 +6,8 @@ internal class ReloadSkill : Skill
     public ReloadSkill()
     {
         Name = "Reload";
-        Description = "Recharges your held item.";
-        Cooldown = SkillConfig.Cooldown("Reload", 45f);
+        Description = "Recharges one battery bar of your held item.";
+        Cooldown = SkillConfig.Cooldown("Reload", 30f);
     }
 
     public override bool Execute()

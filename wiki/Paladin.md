@@ -5,17 +5,16 @@
 > Invulnerable, but enemies target you.
 
 - **Cooldown:** 60s
-- **Duration:** 10s
-- **Radius:** 15m
+- **Duration:** 15s
 
 Grants you temporary invulnerability to all damage, and forces every enemy
-within range to target you for the duration.
+on the map to target you for the duration.
 
 ## Shockwave (Secondary)
 
 > Stuns all nearby enemies.
 
-- **Cooldown:** 75s
+- **Cooldown:** 60s
 - **Radius:** 10m
 - **Stun duration:** 5s
 

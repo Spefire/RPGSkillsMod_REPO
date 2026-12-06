@@ -49,8 +49,13 @@ internal class PhysGrabObjectRelay : MonoBehaviour
 
     public void Recharge()
     {
-        if (CanRecharge())
-            GetComponent<ItemBattery>().SetBatteryLife(100);
+        if (!CanRecharge())
+            return;
+
+        ItemBattery battery = GetComponent<ItemBattery>();
+        float barSize = 100f / Mathf.Max(1, battery.batteryBars);
+
+        battery.SetBatteryLife(Mathf.Min(100, Mathf.CeilToInt(battery.batteryLife + barSize)));
     }
 
     public bool Duplicate()

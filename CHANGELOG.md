@@ -10,9 +10,15 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 
 ### Changed
 * *Best Runner* (Scout) is now **Mini Runner**: on top of infinite stamina it shrinks you to a quarter of your size (`SizeMultiplier`, default 0.25) and adds sprint speed levels like the shop upgrade (`SpeedLevels`, default 4). Both settings now live in the `MiniRunner` config section.
-* *Kaboum* (formerly KABOUM) now throws 3 grenades by default, and *Duplicate*'s cooldown is now 180s.
+* *Kaboum* (formerly KABOUM) now throws 3 grenades by default.
+* *Duplicate* is now **Transmutation**: it costs health (1 per $500 of value, min 5, max 75; `DollarsPerHealth`, `MinHealthCost`, `MaxHealthCost`). Config section `Duplicate` → `Transmutation`.
+* *Reload* now recharges a single battery bar per use.
+* *Raise Dead* no longer costs health (`HealthSacrifice` removed).
+* *Treasure Sense* now reveals the valuables in your room instead of using a radius (`Radius` removed).
+* *Divine Taunt* now taunts every enemy on the map (`Radius` removed).
 * *Kaboum* grenades now explode on impact (the fuse remains as a fallback).
 * *Predator Sense* now marks every enemy on the map, with no radius limit. Its `Radius` setting is removed.
+* Cooldowns rebalanced: 30s for *Berserk*, *Treasure Sense*, *Teleportation*, *Reload*, *Nature's Blessing*; 60s for *Predator Sense*, *Divine Taunt*, *Shockwave*, *Mini Runner*, *Phantom*, *Reinforce*, *Kaboum*; 180s for *Raise Dead*, *Transmutation*; every duration is now 15s (*Predator Sense*, *Divine Taunt*) and every radius 10m (*Nature's Blessing*).
 * Config sections are now named after the skill, not the class (e.g. `Scout` → `MiniRunner`, `Grenadier` → `Kaboum`). Previous values are reset to defaults.
 
 ### Fixed

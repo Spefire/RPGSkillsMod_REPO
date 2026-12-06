@@ -12,7 +12,7 @@ internal class ShockwaveSkill : Skill
     {
         Name = "Shockwave";
         Description = "Stuns all nearby enemies.";
-        Cooldown = SkillConfig.Cooldown("Shockwave", 75f);
+        Cooldown = SkillConfig.Cooldown("Shockwave", 60f);
         ActiveDuration = StunDuration;
 
         Properties.Add($"Radius: {Radius}m");

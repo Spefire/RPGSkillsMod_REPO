@@ -9,7 +9,7 @@ internal class ReinforceSkill : Skill
     {
         Name = "Reinforce";
         Description = "Makes your held item unbreakable.";
-        Cooldown = SkillConfig.Cooldown("Reinforce", 90f);
+        Cooldown = SkillConfig.Cooldown("Reinforce", 60f);
     }
 
     public override bool Execute()

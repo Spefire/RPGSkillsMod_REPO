@@ -13,7 +13,7 @@ internal class BerserkSkill : Skill
     {
         Name = "Berserk";
         Description = "Boosts your strength.";
-        Cooldown = SkillConfig.Cooldown("Berserk", 90f);
+        Cooldown = SkillConfig.Cooldown("Berserk", 30f);
         ActiveDuration = Duration;
 
         Properties.Add($"Strength levels: +{StrengthLevels}");

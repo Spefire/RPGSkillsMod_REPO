@@ -3,8 +3,7 @@ using UnityEngine;
 
 internal class DivineTauntSkill : Skill
 {
-    private readonly float Radius = SkillConfig.Radius("DivineTaunt", 15f);
-    private readonly float Duration = SkillConfig.Duration("DivineTaunt", 10f);
+    private readonly float Duration = SkillConfig.Duration("DivineTaunt", 15f);
 
     public DivineTauntSkill()
     {
@@ -14,12 +13,11 @@ internal class DivineTauntSkill : Skill
         ActiveDuration = Duration;
 
         Properties.Add($"Duration: {Duration}s");
-        Properties.Add($"Radius: {Radius}m");
     }
 
     public override bool Execute()
     {
-        if (!TauntNearbyEnemies())
+        if (!TauntEnemies())
             return false;
 
         PlayerAvatar.instance.playerHealth.InvincibleSet(Duration);
@@ -29,19 +27,12 @@ internal class DivineTauntSkill : Skill
         return true;
     }
 
-    private bool TauntNearbyEnemies()
+    private bool TauntEnemies()
     {
         PlayerAvatar caster = PlayerAvatar.instance;
 
         foreach (Enemy enemy in Object.FindObjectsByType<Enemy>(FindObjectsSortMode.None))
         {
-            float distance = Vector3.Distance(
-                enemy.CenterTransform.position,
-                caster.transform.position);
-
-            if (distance > Radius)
-                continue;
-
             if (!SemiFunc.IsMultiplayer())
             {
                 enemy.SetChaseTarget(caster);

@@ -7,13 +7,13 @@ using UnityEngine;
 internal class NaturesBlessingSkill : Skill
 {
     private readonly int Health = SkillConfig.Int("NaturesBlessing", "Health", 50, 1, 1000, "Total health shared between healed players.");
-    private readonly float Radius = SkillConfig.Radius("NaturesBlessing", 5f);
+    private readonly float Radius = SkillConfig.Radius("NaturesBlessing", 10f);
 
     public NaturesBlessingSkill()
     {
         Name = "Nature's Blessing";
         Description = "Heals nearby allies.";
-        Cooldown = SkillConfig.Cooldown("NaturesBlessing", 45f);
+        Cooldown = SkillConfig.Cooldown("NaturesBlessing", 30f);
 
         Properties.Add($"Radius: {Radius}m");
         Properties.Add($"Total health: {Health}");

@@ -97,7 +97,7 @@
     <Compile Include="Skills\Phantom\PhantomRelay.cs" />
     <Compile Include="Skills\Reinforce\ReinforceSkill.cs" />
     <Compile Include="Skills\NaturesBlessing\NaturesBlessingRelay.cs" />
-    <Compile Include="Skills\Duplicate\DuplicateSkill.cs" />
+    <Compile Include="Skills\Transmutation\TransmutationSkill.cs" />
     <Compile Include="Skills\Kaboum\KaboumSkill.cs" />
     <Compile Include="Skills\Kaboum\KaboumRelay.cs" />
     <Compile Include="Skills\Teleportation\TeleportationSkill.cs" />

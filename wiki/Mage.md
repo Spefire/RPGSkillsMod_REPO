@@ -21,7 +21,7 @@ players see your wings.
 
 > Makes your held item unbreakable.
 
-- **Cooldown:** 90s
+- **Cooldown:** 60s
 
 Makes the item you're currently holding indestructible for as long as you
 keep holding it. Fails if you aren't holding anything.

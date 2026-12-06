@@ -42,7 +42,7 @@ public static class SkillDatabase
         },
         {
             PlayerClass.Enchanter,
-            new ClassSkills(new DuplicateSkill(), new TeleportationSkill())
+            new ClassSkills(new TransmutationSkill(), new TeleportationSkill())
         },
         {
             PlayerClass.Soldier,

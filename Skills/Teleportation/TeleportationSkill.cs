@@ -6,7 +6,7 @@ internal class TeleportationSkill : Skill
 {
     private const string BaseName = "Teleportation";
 
-    private readonly float TeleportCooldown = SkillConfig.Cooldown("Teleportation", 60f);
+    private readonly float TeleportCooldown = SkillConfig.Cooldown("Teleportation", 30f);
     private readonly float PlaceCooldown = SkillConfig.Float("Teleportation", "PlaceCooldown", 5f, 0f, 600f, "Cooldown in seconds after placing the beacon.");
 
     private bool beaconPlaced;

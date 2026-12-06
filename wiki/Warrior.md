@@ -4,7 +4,7 @@
 
 > Boosts your strength.
 
-- **Cooldown:** 90s
+- **Cooldown:** 30s
 - **Duration:** 15s
 - **Strength levels:** +20 (grab & throw strength)
 
@@ -17,7 +17,7 @@ cleanly once the duration ends.
 > Marks all enemies and allies on the map.
 
 - **Cooldown:** 60s
-- **Duration:** 20s
+- **Duration:** 15s
 
 Reveals every enemy in red on the map, for all players, for the
 duration. Living players also appear in blue on every player's map.

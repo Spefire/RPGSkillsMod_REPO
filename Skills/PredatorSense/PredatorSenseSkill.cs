@@ -4,7 +4,7 @@ using UnityEngine;
 
 internal class PredatorSenseSkill : Skill
 {
-    private readonly float Duration = SkillConfig.Duration("PredatorSense", 20f);
+    private readonly float Duration = SkillConfig.Duration("PredatorSense", 15f);
 
     public PredatorSenseSkill()
     {

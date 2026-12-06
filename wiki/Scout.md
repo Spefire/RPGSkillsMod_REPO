@@ -15,9 +15,8 @@ players with the mod see your model shrink too.
 
 ## Treasure Sense (Secondary)
 
-> Reveals nearby valuables.
+> Reveals valuables in your room.
 
-- **Cooldown:** 60s
-- **Radius:** 15m
+- **Cooldown:** 30s
 
-Instantly reveals (discovers) every valuable item within range.
+Instantly reveals (discovers) every valuable item in the room you're in.

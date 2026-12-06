@@ -25,7 +25,7 @@ Install **RPGSkillsMod** from [Thunderstore](https://thunderstore.io/c/repo/p/Sp
 | **Scout** | Mini Runner, Treasure Sense |
 | **Druid** | Nature's Blessing, Raise Dead |
 | **Mage** | Phantom, Reinforce |
-| **Enchanter** | Duplicate, Teleportation |
+| **Enchanter** | Transmutation, Teleportation |
 | **Soldier** | Reload, Kaboum |
 
 Full effect descriptions, cooldowns, radius and durations for every skill are on the **[Wiki](https://thunderstore.io/c/repo/p/Spefire/RPGSkillsMod/wiki)**.
