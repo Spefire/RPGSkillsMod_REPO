@@ -7,7 +7,7 @@ readiness are shown on the in-level HUD.
 
 | Class | Skill | Slot | Effect | Cooldown | Status |
 |---|---|---|---|---|---|
-| [Warrior](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Warrior.md) | Berserk | Primary | Boosts your strength. | 30s | 🧪 Testing |
+| [Warrior](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Warrior.md) | Berserk | Primary | Grow bigger and boost your strength. | 30s | 🧪 Testing |
 | [Warrior](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Warrior.md) | Predator Sense | Secondary | Marks all enemies and allies on the map. | 60s | 🧪 Testing |
 | [Paladin](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Paladin.md) | Divine Taunt | Primary | Invulnerable, but enemies target you. | 60s | 🧪 Testing |
 | [Paladin](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Paladin.md) | Shockwave | Secondary | Stuns all nearby enemies. | 60s | 🧪 Testing |

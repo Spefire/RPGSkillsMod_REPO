@@ -5,7 +5,7 @@
 > Sacrifice health to copy the valuable you're holding.
 
 - **Cooldown:** 180s
-- **Health cost:** 1 per $500 of value (min 5, max 75)
+- **Health cost:** 1 per $500 of value
 
 Spawns a copy of the valuable you're holding just above it, worth the same
 amount. Fails (without using the cooldown) if you aren't holding a valuable,

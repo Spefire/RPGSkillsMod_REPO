@@ -6,17 +6,20 @@ internal class BerserkSkill : Skill
     private float timer;
     private string grantedSteamId;
 
+    private readonly PlayerScale scale = new PlayerScale();
     private readonly int StrengthLevels = SkillConfig.Int("Berserk", "StrengthLevels", 20, 1, 100, "Grab and throw strength levels granted.");
+    private readonly float SizeMultiplier = SkillConfig.Float("Berserk", "SizeMultiplier", 1.25f, 1f, 2f, "Size multiplier while berserk.");
     private readonly float Duration = SkillConfig.Duration("Berserk", 15f);
 
     public BerserkSkill()
     {
         Name = "Berserk";
-        Description = "Boosts your strength.";
+        Description = "Grow bigger and boost your strength.";
         Cooldown = SkillConfig.Cooldown("Berserk", 30f);
         ActiveDuration = Duration;
 
         Properties.Add($"Strength levels: +{StrengthLevels}");
+        Properties.Add($"Size: x{SizeMultiplier:0.##}");
         Properties.Add($"Duration: {Duration}s");
     }
 
@@ -43,7 +46,7 @@ internal class BerserkSkill : Skill
 
     private bool ActivateBerserk()
     {
-        if (active)
+        if (active || !scale.Apply(SizeMultiplier))
             return false;
 
         active = true;
@@ -65,6 +68,8 @@ internal class BerserkSkill : Skill
     private void DeactivateBerserk()
     {
         active = false;
+
+        scale.Restore();
 
         if (PunManager.instance != null && grantedSteamId != null)
         {

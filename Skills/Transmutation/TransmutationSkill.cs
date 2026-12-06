@@ -5,8 +5,6 @@ using UnityEngine;
 internal class TransmutationSkill : Skill
 {
     private readonly int DollarsPerHealth = SkillConfig.Int("Transmutation", "DollarsPerHealth", 500, 1, 1000000, "Dollars of value per health point sacrificed.");
-    private readonly int MinHealthCost = SkillConfig.Int("Transmutation", "MinHealthCost", 5, 0, 1000, "Minimum health sacrificed.");
-    private readonly int MaxHealthCost = SkillConfig.Int("Transmutation", "MaxHealthCost", 75, 0, 1000, "Maximum health sacrificed.");
 
     public TransmutationSkill()
     {
@@ -14,7 +12,7 @@ internal class TransmutationSkill : Skill
         Description = "Sacrifice health to copy the valuable you're holding.";
         Cooldown = SkillConfig.Cooldown("Transmutation", 180f);
 
-        Properties.Add($"Health cost: 1 per ${DollarsPerHealth} ({MinHealthCost}-{MaxHealthCost})");
+        Properties.Add($"Health cost: 1 per ${DollarsPerHealth}");
     }
 
     public override bool Execute()
@@ -44,7 +42,7 @@ internal class TransmutationSkill : Skill
             return false;
 
         float value = Traverse.Create(heldTransform.GetComponent<ValuableObject>()).Field("dollarValueOriginal").GetValue<float>();
-        int cost = Mathf.Clamp(Mathf.CeilToInt(value / DollarsPerHealth), MinHealthCost, MaxHealthCost);
+        int cost = Mathf.CeilToInt(value / DollarsPerHealth);
 
         if (Traverse.Create(caster.playerHealth).Field("health").GetValue<int>() <= cost)
             return false;

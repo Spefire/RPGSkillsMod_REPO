@@ -34,15 +34,15 @@ the player casting the skill.
 |---|---|
 | `DivineTaunt` | `Cooldown` (60), `Duration` (15) |
 | `NaturesBlessing` | `Cooldown` (30), `Radius` (10), `Health` (50) |
-| `MiniRunner` | `Cooldown` (60), `Duration` (15), `SpeedLevels` (4), `SizeMultiplier` (0.25) |
+| `MiniRunner` | `Cooldown` (60), `Duration` (15), `SpeedLevels` (3), `SizeMultiplier` (0.25) |
 | `Shockwave` | `Cooldown` (60), `Radius` (10), `Duration` (5, stun) |
 | `Reinforce` | `Cooldown` (60) |
 | `Phantom` | `Cooldown` (60), `Duration` (15), `WingsLevel` (10) |
 | `RaiseDead` | `Cooldown` (180) |
 | `PredatorSense` | `Cooldown` (60), `Duration` (15) | |
-| `Berserk` | `Cooldown` (30), `Duration` (15), `StrengthLevels` (20) |
+| `Berserk` | `Cooldown` (30), `Duration` (15), `StrengthLevels` (20), `SizeMultiplier` (1.25) |
 | `TreasureSense` | `Cooldown` (30) |
-| `Transmutation` | `Cooldown` (180), `DollarsPerHealth` (500), `MinHealthCost` (5), `MaxHealthCost` (75) |
+| `Transmutation` | `Cooldown` (180), `DollarsPerHealth` (500) |
 | `Teleportation` | `Cooldown` (30, after teleporting), `PlaceCooldown` (5, after placing the beacon) |
 | `Reload` | `Cooldown` (30) |
 | `Kaboum` | `Cooldown` (60), `Grenades` (3) |

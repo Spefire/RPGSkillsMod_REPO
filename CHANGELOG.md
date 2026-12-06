@@ -9,29 +9,29 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 ## [Unreleased]
 
 ### Changed
-* *Best Runner* (Scout) is now **Mini Runner**: on top of infinite stamina it shrinks you to a quarter of your size (`SizeMultiplier`, default 0.25) and adds sprint speed levels like the shop upgrade (`SpeedLevels`, default 4). Both settings now live in the `MiniRunner` config section.
-* *Kaboum* (formerly KABOUM) now throws 3 grenades by default.
-* *Duplicate* is now **Transmutation**: it costs health (1 per $500 of value, min 5, max 75; `DollarsPerHealth`, `MinHealthCost`, `MaxHealthCost`). Config section `Duplicate` → `Transmutation`.
-* *Reload* now recharges a single battery bar per use.
-* *Raise Dead* no longer costs health (`HealthSacrifice` removed).
-* *Treasure Sense* now reveals the valuables in your room instead of using a radius (`Radius` removed).
-* *Divine Taunt* now taunts every enemy on the map (`Radius` removed).
-* *Kaboum* grenades now explode on impact (the fuse remains as a fallback).
-* *Predator Sense* now marks every enemy on the map, with no radius limit. Its `Radius` setting is removed.
-* Cooldowns rebalanced: 30s for *Berserk*, *Treasure Sense*, *Teleportation*, *Reload*, *Nature's Blessing*; 60s for *Predator Sense*, *Divine Taunt*, *Shockwave*, *Mini Runner*, *Phantom*, *Reinforce*, *Kaboum*; 180s for *Raise Dead*, *Transmutation*; every duration is now 15s (*Predator Sense*, *Divine Taunt*) and every radius 10m (*Nature's Blessing*).
-* Config sections are now named after the skill, not the class (e.g. `Scout` → `MiniRunner`, `Grenadier` → `Kaboum`). Previous values are reset to defaults.
+* *Best Runner* is now **Mini Runner**: also shrinks you (`SizeMultiplier`, 0.25) and adds sprint speed (`SpeedLevels`, 3).
+* *Duplicate* is now **Transmutation**: costs health (1 per $500 of value).
+* *Kaboum* (formerly KABOUM): 3 grenades by default, explode on impact.
+* *Berserk* also enlarges you (`SizeMultiplier`, 1.25).
+* *Reload* recharges one battery bar per use.
+* *Raise Dead* no longer costs health.
+* *Treasure Sense* reveals valuables in your room.
+* *Predator Sense* and *Divine Taunt* now cover the whole map.
+* *Predator Sense* and *Divine Taunt* last 15s, *Nature's Blessing* radius is 10m.
+* Cooldowns: 30s for *Berserk*, *Treasure Sense*, *Teleportation*, *Reload*, *Nature's Blessing*; 60s for *Predator Sense*, *Divine Taunt*, *Shockwave*, *Mini Runner*, *Phantom*, *Reinforce*, *Kaboum*; 180s for *Raise Dead*, *Transmutation*.
+* `Radius` and `HealthSacrifice` settings removed. Config sections are now named after the skill (e.g. `Scout` → `MiniRunner`, `Duplicate` → `Transmutation`); previous values are reset.
 
 ### Fixed
-* *Raise Dead*: the Druid's green cast effect no longer stays on forever after reviving yourself.
-* *Phantom*'s wings are now displayed for the whole duration instead of only while tumbling.
+* *Raise Dead*: the green cast effect no longer stays on after reviving yourself.
+* *Phantom*'s wings now show for the whole duration, not only while tumbling.
 
 ### Removed
-* The Enchanter's *Minimoys* skill, merged into the Scout's *Mini Runner*. Its `Minimoys` config section is no longer used.
+* The Enchanter's *Minimoys* skill, merged into *Mini Runner*.
 
 ### Added
-* New Enchanter skill **Teleportation**: the same key places a beacon, then teleports you back to it (visible to every player with the mod, removed at the end of the level). New `Teleportation` config section (`Cooldown` 60, `PlaceCooldown` 5).
-* *Phantom* now also grants **tumble wings** for its duration: while tumbling you can fly freely, with an unlimited wing gauge. Visible to every player. New `Phantom` > `WingsLevel` config (default 10).
-* *Predator Sense* now also marks **players in blue** on the map for every player, alongside the red enemy markers (each player sees their teammates, at any distance).
+* Enchanter skill **Teleportation**: place a beacon, then teleport back to it (`PlaceCooldown`, 5s).
+* *Phantom* grants **tumble wings** (`WingsLevel`, 10): fly freely while tumbling, with an unlimited gauge.
+* *Predator Sense* also marks **players in blue** for every player.
 
 ---
 

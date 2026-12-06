@@ -6,7 +6,7 @@
 
 - **Cooldown:** 60s
 - **Duration:** 15s
-- **Speed:** +4 sprint speed levels
+- **Speed:** +3 sprint speed levels
 - **Size:** x0.25
 
 Keeps your stamina full, shrinks your size and collision to a quarter and adds

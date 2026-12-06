@@ -2,9 +2,10 @@ using HarmonyLib;
 using Photon.Pun;
 using UnityEngine;
 
-internal class MiniRunnerRelay : MonoBehaviour
+internal class PlayerScaleRelay : MonoBehaviour
 {
     private const float MinScale = 0.1f;
+    private const float MaxScale = 2f;
 
     // Collision size is synced by the game, but the avatar model isn't, so each modded client rescales it.
     [PunRPC]
@@ -37,16 +38,16 @@ internal class MiniRunnerRelay : MonoBehaviour
     private static void ApplyScale(PlayerAvatar avatar, float scale)
     {
         if (avatar.playerAvatarVisuals != null)
-            avatar.playerAvatarVisuals.transform.localScale = Vector3.one * Mathf.Clamp(scale, MinScale, 1f);
+            avatar.playerAvatarVisuals.transform.localScale = Vector3.one * Mathf.Clamp(scale, MinScale, MaxScale);
     }
 }
 
 [HarmonyPatch(typeof(PlayerAvatar), "Awake")]
-internal static class MiniRunnerRelayPatch
+internal static class PlayerScaleRelayPatch
 {
     private static void Postfix(PlayerAvatar __instance)
     {
-        if (__instance.GetComponent<MiniRunnerRelay>() == null)
-            __instance.gameObject.AddComponent<MiniRunnerRelay>();
+        if (__instance.GetComponent<PlayerScaleRelay>() == null)
+            __instance.gameObject.AddComponent<PlayerScaleRelay>();
     }
 }

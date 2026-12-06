@@ -2,15 +2,16 @@
 
 ## Berserk (Primary)
 
-> Boosts your strength.
+> Grow bigger and boost your strength.
 
 - **Cooldown:** 30s
 - **Duration:** 15s
 - **Strength levels:** +20 (grab & throw strength)
+- **Size:** x1.25
 
 Temporarily upgrades your grab and throw strength using the same mechanism
-as the in-game shop strength upgrades, so it stacks reliably and reverts
-cleanly once the duration ends.
+as the in-game shop strength upgrades, and enlarges your size and collision.
+Other players with the mod see your model grow too.
 
 ## Predator Sense (Secondary)
 
