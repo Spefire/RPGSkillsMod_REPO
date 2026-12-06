@@ -20,6 +20,6 @@ readiness are shown on the in-level HUD.
 | [Enchanter](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Enchanter.md) | Duplicate | Primary | Copies the valuable you're holding. | 180s | 🧪 Testing |
 | [Enchanter](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Enchanter.md) | Teleportation | Secondary | Place a beacon, then teleport to it. | 5s / 60s | 🧪 Testing |
 | [Soldier](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Soldier.md) | Reload | Primary | Recharges your held item. | 45s | 🧪 Testing |
-| [Soldier](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Soldier.md) | KABOUM | Secondary | Launches a grenade volley. Hurts allies too. | 90s | 🧪 Testing |
+| [Soldier](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Soldier.md) | Kaboum | Secondary | Launches a grenade volley. Hurts allies too. | 90s | 🧪 Testing |
 
 See each class's page for exact radius, durations and other properties.

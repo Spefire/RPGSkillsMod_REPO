@@ -32,19 +32,19 @@ the player casting the skill.
 
 | Section | Settings (default) |
 |---|---|
-| `Paladin` | `Cooldown` (60), `Duration` (10), `Radius` (15) |
-| `Druid` | `Cooldown` (45), `Radius` (5), `Health` (50) |
-| `Scout` | `Cooldown` (60), `Duration` (15), `SpeedLevels` (4), `SizeMultiplier` (0.25) |
-| `Monk` | `Cooldown` (75), `Radius` (10), `Duration` (5, stun) |
-| `Blacksmith` | `Cooldown` (90) |
-| `Assassin` | `Cooldown` (60), `Duration` (15), `WingsLevel` (10) |
-| `Necromancer` | `Cooldown` (120), `HealthSacrifice` (25) |
-| `Ranger` | `Cooldown` (60), `Radius` (30), `Duration` (20) |
-| `Warrior` | `Cooldown` (90), `Duration` (15), `StrengthLevels` (20) |
-| `TreasureHunter` | `Cooldown` (60), `Radius` (15) |
-| `Duplicator` | `Cooldown` (180) |
-| `Teleporter` | `Cooldown` (60, after teleporting), `PlaceCooldown` (5, after placing the beacon) |
-| `Reloader` | `Cooldown` (45) |
-| `Grenadier` | `Cooldown` (90), `Grenades` (3) |
+| `DivineTaunt` | `Cooldown` (60), `Duration` (10), `Radius` (15) |
+| `NaturesBlessing` | `Cooldown` (45), `Radius` (5), `Health` (50) |
+| `MiniRunner` | `Cooldown` (60), `Duration` (15), `SpeedLevels` (4), `SizeMultiplier` (0.25) |
+| `Shockwave` | `Cooldown` (75), `Radius` (10), `Duration` (5, stun) |
+| `Reinforce` | `Cooldown` (90) |
+| `Phantom` | `Cooldown` (60), `Duration` (15), `WingsLevel` (10) |
+| `RaiseDead` | `Cooldown` (120), `HealthSacrifice` (25) |
+| `PredatorSense` | `Cooldown` (60), `Radius` (30), `Duration` (20) |
+| `Berserk` | `Cooldown` (90), `Duration` (15), `StrengthLevels` (20) |
+| `TreasureSense` | `Cooldown` (60), `Radius` (15) |
+| `Duplicate` | `Cooldown` (180) |
+| `Teleportation` | `Cooldown` (60, after teleporting), `PlaceCooldown` (5, after placing the beacon) |
+| `Reload` | `Cooldown` (45) |
+| `Kaboum` | `Cooldown` (90), `Grenades` (3) |
 
 Cooldowns and durations are in seconds, radii in meters.

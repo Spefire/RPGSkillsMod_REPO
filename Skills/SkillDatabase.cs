@@ -22,31 +22,31 @@ public static class SkillDatabase
         },
         {
             PlayerClass.Druid,
-            new ClassSkills(new DruidSkill(), new NecromancerSkill())
+            new ClassSkills(new NaturesBlessingSkill(), new RaiseDeadSkill())
         },
         {
             PlayerClass.Warrior,
-            new ClassSkills(new WarriorSkill(), new RangerSkill())
+            new ClassSkills(new BerserkSkill(), new PredatorSenseSkill())
         },
         {
             PlayerClass.Scout,
-            new ClassSkills(new ScoutSkill(), new TreasureHunterSkill())
+            new ClassSkills(new MiniRunnerSkill(), new TreasureSenseSkill())
         },
         {
             PlayerClass.Paladin,
-            new ClassSkills(new PaladinSkill(), new MonkSkill())
+            new ClassSkills(new DivineTauntSkill(), new ShockwaveSkill())
         },
         {
             PlayerClass.Mage,
-            new ClassSkills(new AssassinSkill(), new BlacksmithSkill())
+            new ClassSkills(new PhantomSkill(), new ReinforceSkill())
         },
         {
             PlayerClass.Enchanter,
-            new ClassSkills(new DuplicatorSkill(), new TeleportSkill())
+            new ClassSkills(new DuplicateSkill(), new TeleportationSkill())
         },
         {
             PlayerClass.Soldier,
-            new ClassSkills(new ReloaderSkill(), new GrenadierSkill())
+            new ClassSkills(new ReloadSkill(), new KaboumSkill())
         }
     };
 

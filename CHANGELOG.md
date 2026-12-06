@@ -9,9 +9,10 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 ## [Unreleased]
 
 ### Changed
-* *Best Runner* (Scout) is now **Mini Runner**: on top of infinite stamina it shrinks you to a quarter of your size (`SizeMultiplier`, default 0.25) and adds sprint speed levels like the shop upgrade (`SpeedLevels`, default 4). Both settings now live in the `Scout` config section.
-* *KABOUM* now throws 3 grenades by default, and *Duplicate*'s cooldown is now 180s.
-* *KABOUM* grenades now explode on impact (the fuse remains as a fallback).
+* *Best Runner* (Scout) is now **Mini Runner**: on top of infinite stamina it shrinks you to a quarter of your size (`SizeMultiplier`, default 0.25) and adds sprint speed levels like the shop upgrade (`SpeedLevels`, default 4). Both settings now live in the `MiniRunner` config section.
+* *Kaboum* (formerly KABOUM) now throws 3 grenades by default, and *Duplicate*'s cooldown is now 180s.
+* *Kaboum* grenades now explode on impact (the fuse remains as a fallback).
+* Config sections are now named after the skill, not the class (e.g. `Scout` → `MiniRunner`, `Grenadier` → `Kaboum`). Previous values are reset to defaults.
 
 ### Fixed
 * *Raise Dead*: the Druid's green cast effect no longer stays on forever after reviving yourself.
@@ -21,8 +22,8 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 * The Enchanter's *Minimoys* skill, merged into the Scout's *Mini Runner*. Its `Minimoys` config section is no longer used.
 
 ### Added
-* New Enchanter skill **Teleportation**: the same key places a beacon, then teleports you back to it (visible to every player with the mod, removed at the end of the level). New `Teleporter` config section (`Cooldown` 60, `PlaceCooldown` 5).
-* *Phantom* now also grants **tumble wings** for its duration: while tumbling you can fly freely, with an unlimited wing gauge. Visible to every player. New `Assassin` > `WingsLevel` config (default 10).
+* New Enchanter skill **Teleportation**: the same key places a beacon, then teleports you back to it (visible to every player with the mod, removed at the end of the level). New `Teleportation` config section (`Cooldown` 60, `PlaceCooldown` 5).
+* *Phantom* now also grants **tumble wings** for its duration: while tumbling you can fly freely, with an unlimited wing gauge. Visible to every player. New `Phantom` > `WingsLevel` config (default 10).
 * *Predator Sense* now also marks **players in blue** on the map for every player, alongside the red enemy markers (each player sees their teammates, at any distance).
 
 ---
@@ -37,7 +38,7 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 ### Added
 
 * New **Enchanter** class: *Duplicate* (copies the held valuable) and *Minimoys* (shrinks you to a quarter of your size and doubles your speed).
-* New **Soldier** class: *Reload* (fully recharges the held item) and *KABOUM* (launches a volley of explosive grenades in front of you).
+* New **Soldier** class: *Reload* (fully recharges the held item) and *Kaboum* (launches a volley of explosive grenades in front of you).
 * Cooldowns, durations, radii, and a few amounts (Druid heal, Necromancer sacrifice, Warrior strength levels) are now configurable per skill in the `.cfg` file. Defaults are unchanged. A game restart is required to apply changes.
 
 ---

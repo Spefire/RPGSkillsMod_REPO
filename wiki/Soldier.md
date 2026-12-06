@@ -10,7 +10,7 @@ Refills the battery of the item you're holding. Fails (without using the
 cooldown) if you aren't holding a rechargeable item, or if it's already full.
 In multiplayer the host must have the mod.
 
-## KABOUM (Secondary)
+## Kaboum (Secondary)
 
 > Launches a grenade volley. Hurts allies too.
 

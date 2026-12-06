@@ -41,7 +41,7 @@ internal static class SkillController
         {
             SkillManager.CancelAll();
             SkillManager.ResetCooldown();
-            NecromancerReviveRelay.ClearDeathPositions();
+            RaiseDeadRelay.ClearDeathPositions();
         }
     }
 }
