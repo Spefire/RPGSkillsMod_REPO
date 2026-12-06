@@ -97,7 +97,6 @@ internal class GrenadierSalvoRelay : MonoBehaviour
     }
 }
 
-// Detonates a thrown grenade on its first impact instead of waiting for the fuse.
 internal class GrenadeImpactDetonator : MonoBehaviour
 {
     private const float ArmDelay = 0.15f;
@@ -116,7 +115,6 @@ internal class GrenadeImpactDetonator : MonoBehaviour
         if (grenade == null || Time.time < armTime || collision.collider.GetComponentInParent<ItemGrenade>() != null)
             return;
 
-        // The grenade's own Update ends the tick on the next frame once tickTime is elapsed.
         grenade.tickTime = 0f;
         Destroy(this);
     }
