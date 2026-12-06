@@ -39,7 +39,7 @@ the player casting the skill.
 | `Reinforce` | `Cooldown` (90) |
 | `Phantom` | `Cooldown` (60), `Duration` (15), `WingsLevel` (10) |
 | `RaiseDead` | `Cooldown` (120), `HealthSacrifice` (25) |
-| `PredatorSense` | `Cooldown` (60), `Radius` (30), `Duration` (20) |
+| `PredatorSense` | `Cooldown` (60), `Duration` (20) |
 | `Berserk` | `Cooldown` (90), `Duration` (15), `StrengthLevels` (20) |
 | `TreasureSense` | `Cooldown` (60), `Radius` (15) |
 | `Duplicate` | `Cooldown` (180) |

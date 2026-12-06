@@ -12,6 +12,7 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 * *Best Runner* (Scout) is now **Mini Runner**: on top of infinite stamina it shrinks you to a quarter of your size (`SizeMultiplier`, default 0.25) and adds sprint speed levels like the shop upgrade (`SpeedLevels`, default 4). Both settings now live in the `MiniRunner` config section.
 * *Kaboum* (formerly KABOUM) now throws 3 grenades by default, and *Duplicate*'s cooldown is now 180s.
 * *Kaboum* grenades now explode on impact (the fuse remains as a fallback).
+* *Predator Sense* now marks every enemy on the map, with no radius limit. Its `Radius` setting is removed.
 * Config sections are now named after the skill, not the class (e.g. `Scout` → `MiniRunner`, `Grenadier` → `Kaboum`). Previous values are reset to defaults.
 
 ### Fixed

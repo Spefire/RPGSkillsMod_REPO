@@ -14,12 +14,10 @@ cleanly once the duration ends.
 
 ## Predator Sense (Secondary)
 
-> Marks enemies and allies on the map.
+> Marks all enemies and allies on the map.
 
 - **Cooldown:** 60s
-- **Radius:** 30m (enemies)
 - **Duration:** 20s
 
-Reveals every enemy within range in red on the map, for all players, for the
-duration. Living players also appear in blue on every player's map, at any
-distance.
+Reveals every enemy in red on the map, for all players, for the
+duration. Living players also appear in blue on every player's map.

@@ -4,23 +4,21 @@ using UnityEngine;
 
 internal class PredatorSenseSkill : Skill
 {
-    private readonly float Radius = SkillConfig.Radius("PredatorSense", 30f);
     private readonly float Duration = SkillConfig.Duration("PredatorSense", 20f);
 
     public PredatorSenseSkill()
     {
         Name = "Predator Sense";
-        Description = "Marks enemies and allies on the map.";
+        Description = "Marks all enemies and allies on the map.";
         Cooldown = SkillConfig.Cooldown("PredatorSense", 60f);
         ActiveDuration = Duration;
 
-        Properties.Add($"Radius: {Radius}m");
         Properties.Add($"Duration: {Duration}s");
     }
 
     public override bool Execute()
     {
-        int revealed = RevealNearbyEnemies();
+        int revealed = RevealEnemies();
         int allies = RevealAllies();
 
         Plugin.Log.LogInfo($"Predator Sense skill used, revealed {revealed} enemies and {allies} allies.");
@@ -58,10 +56,8 @@ internal class PredatorSenseSkill : Skill
         return revealed;
     }
 
-    private int RevealNearbyEnemies()
+    private int RevealEnemies()
     {
-        PlayerAvatar caster = PlayerAvatar.instance;
-
         int revealed = 0;
 
         foreach (Enemy enemy in Object.FindObjectsByType<Enemy>(FindObjectsSortMode.None))
@@ -72,13 +68,6 @@ internal class PredatorSenseSkill : Skill
             EnemyParent enemyParent = enemy.GetComponentInParent<EnemyParent>();
 
             if (enemyParent == null)
-                continue;
-
-            float distance = Vector3.Distance(
-                enemy.CenterTransform.position,
-                caster.transform.position);
-
-            if (distance > Radius)
                 continue;
 
             RevealEnemy(enemyParent);
