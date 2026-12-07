@@ -3,13 +3,13 @@ using UnityEngine;
 internal class DoomSkill : Skill
 {
     private readonly float Radius = SkillConfig.Radius("Doom", 10f);
-    private readonly float Duration = SkillConfig.Duration("Doom", 15f);
+    private readonly float Duration = SkillConfig.Duration("Doom", 5f);
 
     public DoomSkill()
     {
         Name = "Doom";
         Description = "Launches a vortex that pulls everything in.";
-        Cooldown = SkillConfig.Cooldown("Doom", 60f);
+        Cooldown = SkillConfig.Cooldown("Doom", 180f);
 
         AddProperty("Radius: {0}m", Radius);
         AddProperty("Duration: {0}s", Duration);

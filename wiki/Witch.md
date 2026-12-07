@@ -17,7 +17,7 @@ already shrunk.
 > Launches a vortex that pulls everything in.
 
 - **Cooldown:** 60s
-- **Duration:** 15s
+- **Duration:** 5s
 - **Radius:** 10m
 
 Throws a vortex ball in the direction you're looking. It opens on the first

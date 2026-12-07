@@ -5,7 +5,7 @@ using UnityEngine;
 
 internal class TeleportationRelay : MonoBehaviour
 {
-    public static readonly float TriggerRadius = SkillConfig.Radius("Teleportation", 1.5f);
+    public static readonly float TriggerRadius = SkillConfig.Radius("Teleportation", 1f);
 
     private const float RearmMargin = 1f;
 

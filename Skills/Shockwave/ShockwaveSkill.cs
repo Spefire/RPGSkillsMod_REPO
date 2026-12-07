@@ -4,7 +4,7 @@ using UnityEngine;
 internal class ShockwaveSkill : Skill
 {
     private readonly float Radius = SkillConfig.Radius("Shockwave", 10f);
-    private readonly float StunDuration = SkillConfig.Duration("Shockwave", 10f);
+    private readonly float StunDuration = SkillConfig.Duration("Shockwave", 5f);
     private const float ExplosionForce = 70f;
     private const float UpwardsModifier = 5f;
 

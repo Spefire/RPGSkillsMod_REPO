@@ -17,7 +17,7 @@ guns, upgrades...) can't be copied. In multiplayer the host must have the mod.
 > Link two beacons that teleport everyone.
 
 - **Cooldown:** 5s after placing a beacon, 180s after removing them
-- **Radius:** 1.5m
+- **Radius:** 1m
 
 The same key does three things in turn: place the first beacon where you
 stand, place the second one, then remove both. While both exist, any player
