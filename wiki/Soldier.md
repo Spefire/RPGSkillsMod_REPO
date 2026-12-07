@@ -1,16 +1,6 @@
 # Soldier
 
-## Reload (Primary)
-
-> Recharges one battery bar of your held item.
-
-- **Cooldown:** 30s
-
-Refills one battery bar of the item you're holding. Fails (without using the
-cooldown) if you aren't holding a rechargeable item, or if it's already full.
-In multiplayer the host must have the mod.
-
-## Kaboum (Secondary)
+## Kaboum (Primary)
 
 > Launches a grenade volley. Hurts allies too.
 
@@ -23,3 +13,13 @@ fuse runs out.
 
 > **Warning:** the explosions hurt everyone, you and your teammates included.
 > In multiplayer the host must have the mod.
+
+## Reload (Secondary)
+
+> Recharges one battery bar of your held item.
+
+- **Cooldown:** 30s
+
+Refills one battery bar of the item you're holding. Fails (without using the
+cooldown) if you aren't holding a rechargeable item, or if it's already full.
+In multiplayer the host must have the mod.

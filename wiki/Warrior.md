@@ -2,7 +2,7 @@
 
 ## Berserk (Primary)
 
-> Grow bigger and boost your strength.
+> Grow bigger, boost your strength and never overcharge.
 
 - **Cooldown:** 30s
 - **Duration:** 15s
@@ -11,7 +11,8 @@
 
 Temporarily upgrades your grab and throw strength using the same mechanism
 as the in-game shop strength upgrades, and enlarges your size and collision.
-Other players with the mod see your model grow too.
+Other players with the mod see your model grow too. The grab beam can't
+overcharge while it lasts.
 
 ## Predator Sense (Secondary)
 

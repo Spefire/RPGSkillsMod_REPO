@@ -16,6 +16,6 @@ on the map to target you for the duration.
 
 - **Cooldown:** 60s
 - **Radius:** 10m
-- **Stun duration:** 5s
+- **Stun duration:** 10s
 
 Pushes back and briefly stuns every enemy within range.

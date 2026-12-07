@@ -14,7 +14,7 @@ internal class BerserkSkill : Skill
     public BerserkSkill()
     {
         Name = "Berserk";
-        Description = "Grow bigger and boost your strength.";
+        Description = "Grow bigger, boost your strength and never overcharge.";
         Cooldown = SkillConfig.Cooldown("Berserk", 30f);
         ActiveDuration = Duration;
 
@@ -39,6 +39,9 @@ internal class BerserkSkill : Skill
             return;
 
         timer -= Time.deltaTime;
+
+        if (PhysGrabber.instance != null)
+            PhysGrabber.instance.OverrideOverchargeDisable(0.2f);
 
         if (timer <= 0f)
             DeactivateBerserk();

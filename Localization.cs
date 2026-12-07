@@ -13,6 +13,7 @@ internal static class Loc
         { "Mage", "Mage" },
         { "Enchanter", "Enchanteur" },
         { "Soldier", "Soldat" },
+        { "Witch", "Sorcière" },
 
         { "{0} to use", "{0} pour utiliser" },
         { "READY", "PRÊT" },
@@ -25,7 +26,7 @@ internal static class Loc
         { "No skill", "Aucune compétence" },
 
         { "Berserk", "Berserk" },
-        { "Grow bigger and boost your strength.", "Grandissez et boostez votre force." },
+        { "Grow bigger, boost your strength and never overcharge.", "Grandissez, boostez votre force et ne surchargez jamais." },
         { "Strength levels: +{0}", "Niveaux de force : +{0}" },
 
         { "Mini Runner", "Mini-coureur" },
@@ -64,17 +65,24 @@ internal static class Loc
         { "Health cost: 1 per ${0}", "Coût en santé : 1 par {0} $" },
 
         { "Teleportation", "Téléportation" },
-        { "Place a beacon, then teleport to it.", "Placez une balise, puis téléportez-vous dessus." },
+        { "Link two beacons that teleport everyone.", "Reliez deux balises qui téléportent tout le monde." },
         { "Place cooldown: {0:0}s", "Recharge de la pose : {0:0}s" },
-        { "Place beacon", "Poser la balise" },
-        { "Teleport to beacon", "Se téléporter à la balise" },
+        { "Place first beacon", "Poser la première balise" },
+        { "Place second beacon", "Poser la seconde balise" },
+        { "Remove beacons", "Retirer les balises" },
 
         { "Reload", "Recharge" },
         { "Recharges one battery bar of your held item.", "Recharge une barre de batterie de l'objet tenu." },
 
         { "Kaboum", "Kaboum" },
         { "Launches a grenade volley. Hurts allies too.", "Lance une salve de grenades. Blesse aussi les alliés." },
-        { "Grenades: {0}", "Grenades : {0}" }
+        { "Grenades: {0}", "Grenades : {0}" },
+
+        { "Rikiki", "Rikiki" },
+        { "Halves the size of the valuable you're holding.", "Divise par deux la taille de l'objet de valeur tenu." },
+
+        { "Doom", "Doom" },
+        { "Launches a vortex that pulls everything in.", "Lance un vortex qui aspire tout." }
     };
 
     private static bool IsFrench

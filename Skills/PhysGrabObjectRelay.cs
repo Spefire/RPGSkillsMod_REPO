@@ -7,6 +7,13 @@ internal class PhysGrabObjectRelay : MonoBehaviour
 {
     private const float DuplicateSpawnHeight = 0.6f;
 
+    private bool shrunk;
+
+    public bool IsShrunk
+    {
+        get { return shrunk; }
+    }
+
     [PunRPC]
     public void OverrideIndestructibleRPC(float duration)
     {
@@ -14,6 +21,22 @@ internal class PhysGrabObjectRelay : MonoBehaviour
 
         if (physGrabObject != null)
             physGrabObject.OverrideIndestructible(duration);
+    }
+
+    // Object scale isn't synchronized by the game, so every modded client applies it.
+    [PunRPC]
+    public void ShrinkRPC(float multiplier)
+    {
+        Shrink(multiplier);
+    }
+
+    public void Shrink(float multiplier)
+    {
+        if (shrunk || GetComponent<ValuableObject>() == null)
+            return;
+
+        shrunk = true;
+        transform.localScale *= Mathf.Clamp(multiplier, 0.1f, 0.9f);
     }
 
     public bool CanRecharge()

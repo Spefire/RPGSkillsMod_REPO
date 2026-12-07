@@ -6,6 +6,19 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 
 ---
 
+## [3.1.0] - Witch, Berserk, Shockwave & Soldier tweaks
+
+### Added
+* New **Witch** class: *Rikiki* (halves the size of the held valuable, once per item) and *Doom* (launches a vortex that pulls everything in).
+
+### Changed
+* *Berserk* disables grab overcharge while active.
+* *Shockwave*: 10s stun by default, twice the push force.
+* Soldier skills swapped: *Kaboum* is now primary, *Reload* secondary.
+* *Teleportation* now places **two linked beacons** (3 presses: first, second, remove); every player with the mod who steps on one is teleported to the other. New `Radius` setting (1.5). Cooldown is now 180s after removing the beacons.
+
+---
+
 ## [3.0.0] - Skills rebalance
 
 ### Changed
@@ -31,6 +44,7 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 * The Enchanter's *Minimoys* skill, merged into *Mini Runner*.
 
 ### Added
+* **French translation** of skill names, descriptions and HUD, when the game is set to French.
 * Enchanter skill **Teleportation**: place a beacon, then teleport back to it (`PlaceCooldown`, 5s).
 * *Phantom* grants **tumble wings** (`WingsLevel`, 10): fly freely while tumbling, with an unlimited gauge.
 * *Predator Sense* also marks **players in blue** for every player.

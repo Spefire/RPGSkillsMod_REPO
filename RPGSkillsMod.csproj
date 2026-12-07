@@ -103,6 +103,9 @@
     <Compile Include="Skills\Transmutation\TransmutationSkill.cs" />
     <Compile Include="Skills\Kaboum\KaboumSkill.cs" />
     <Compile Include="Skills\Kaboum\KaboumRelay.cs" />
+    <Compile Include="Skills\Rikiki\RikikiSkill.cs" />
+    <Compile Include="Skills\Doom\DoomSkill.cs" />
+    <Compile Include="Skills\Doom\DoomRelay.cs" />
     <Compile Include="Skills\Teleportation\TeleportationSkill.cs" />
     <Compile Include="Skills\Teleportation\TeleportationRelay.cs" />
     <Compile Include="Skills\PlayerScale.cs" />

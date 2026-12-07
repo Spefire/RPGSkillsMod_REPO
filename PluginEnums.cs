@@ -7,7 +7,8 @@
     Druid,
     Mage,
     Enchanter,
-    Soldier
+    Soldier,
+    Witch
 }
 
 public enum SkillSlot

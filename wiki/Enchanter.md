@@ -14,12 +14,14 @@ guns, upgrades...) can't be copied. In multiplayer the host must have the mod.
 
 ## Teleportation (Secondary)
 
-> Place a beacon, then teleport to it.
+> Link two beacons that teleport everyone.
 
-- **Cooldown:** 5s after placing the beacon, 30s after teleporting
+- **Cooldown:** 5s after placing a beacon, 180s after removing them
+- **Radius:** 1.5m
 
-The same key does both. The first press places a beacon where you stand,
-visible to every player with the mod. The next press teleports you back to it
-and removes it. Any held object is released first, and fall damage is reset.
-The beacon is removed when the level ends. It doesn't need the host to have
+The same key does three things in turn: place the first beacon where you
+stand, place the second one, then remove both. While both exist, any player
+with the mod who steps on one is teleported to the other (held objects are
+released first, fall damage is reset). Step off a beacon to use it again.
+Beacons are removed when the level ends. It doesn't need the host to have
 the mod.

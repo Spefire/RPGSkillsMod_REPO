@@ -46,7 +46,11 @@ public static class SkillDatabase
         },
         {
             PlayerClass.Soldier,
-            new ClassSkills(new ReloadSkill(), new KaboumSkill())
+            new ClassSkills(new KaboumSkill(), new ReloadSkill())
+        },
+        {
+            PlayerClass.Witch,
+            new ClassSkills(new RikikiSkill(), new DoomSkill())
         }
     };
 

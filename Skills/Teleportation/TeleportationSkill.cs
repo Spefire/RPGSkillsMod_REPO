@@ -6,19 +6,20 @@ internal class TeleportationSkill : Skill
 {
     private const string BaseName = "Teleportation";
 
-    private readonly float TeleportCooldown = SkillConfig.Cooldown("Teleportation", 30f);
-    private readonly float PlaceCooldown = SkillConfig.Float("Teleportation", "PlaceCooldown", 5f, 0f, 600f, "Cooldown in seconds after placing the beacon.");
+    private readonly float RemoveCooldown = SkillConfig.Cooldown("Teleportation", 180f);
+    private readonly float PlaceCooldown = SkillConfig.Float("Teleportation", "PlaceCooldown", 5f, 0f, 600f, "Cooldown in seconds after placing a beacon.");
+    private readonly float TriggerRadius = TeleportationRelay.TriggerRadius;
 
-    private bool beaconPlaced;
-    private Vector3 beaconPosition;
+    private int beaconsPlaced;
 
     public TeleportationSkill()
     {
         Name = BaseName;
-        Description = "Place a beacon, then teleport to it.";
-        Cooldown = TeleportCooldown;
+        Description = "Link two beacons that teleport everyone.";
+        Cooldown = RemoveCooldown;
 
         AddProperty("Place cooldown: {0:0}s", PlaceCooldown);
+        AddProperty("Radius: {0}m", TriggerRadius);
     }
 
     public override bool Execute()
@@ -31,59 +32,57 @@ internal class TeleportationSkill : Skill
         if (Traverse.Create(avatar).Field("deadSet").GetValue<bool>() || Traverse.Create(avatar).Field("isDisabled").GetValue<bool>())
             return Fail("player is dead or disabled");
 
-        if (!beaconPlaced)
+        if (beaconsPlaced < 2)
             return PlaceBeacon();
 
-        return TeleportToBeacon(avatar);
+        return RemoveBeacons();
     }
 
     // Name is refreshed after Execute so the chat announcement says what was just done.
     public override void Update()
     {
-        Name = beaconPlaced ? "Teleport to beacon" : "Place beacon";
+        Name = beaconsPlaced == 0 ? "Place first beacon" : beaconsPlaced == 1 ? "Place second beacon" : "Remove beacons";
     }
 
     public override void Cancel()
     {
         Name = BaseName;
-        Cooldown = TeleportCooldown;
+        Cooldown = RemoveCooldown;
 
-        if (!beaconPlaced)
+        if (beaconsPlaced == 0)
             return;
 
-        beaconPlaced = false;
-        TeleportationRelay.Broadcast(false, Vector3.zero);
+        beaconsPlaced = 0;
+        TeleportationRelay.Broadcast(0, false, Vector3.zero);
+        TeleportationRelay.Broadcast(1, false, Vector3.zero);
     }
 
     private bool PlaceBeacon()
     {
-        beaconPosition = PlayerController.instance.transform.position;
-        beaconPlaced = true;
+        TeleportationRelay.Broadcast(beaconsPlaced, true, PlayerController.instance.transform.position);
+
+        beaconsPlaced++;
         Cooldown = PlaceCooldown;
 
-        TeleportationRelay.Broadcast(true, beaconPosition);
-
-        Plugin.Log.LogInfo("Teleportation beacon placed.");
+        Plugin.Log.LogInfo($"Teleportation beacon {beaconsPlaced} placed.");
 
         return true;
     }
 
-    private bool TeleportToBeacon(PlayerAvatar avatar)
+    private bool RemoveBeacons()
     {
-        ReleaseHeldObject(avatar);
-        TeleportPlayer(avatar, beaconPosition);
+        beaconsPlaced = 0;
+        Cooldown = RemoveCooldown;
 
-        beaconPlaced = false;
-        Cooldown = TeleportCooldown;
+        TeleportationRelay.Broadcast(0, false, Vector3.zero);
+        TeleportationRelay.Broadcast(1, false, Vector3.zero);
 
-        TeleportationRelay.Broadcast(false, Vector3.zero);
-
-        Plugin.Log.LogInfo("Teleportation used: teleported to the beacon.");
+        Plugin.Log.LogInfo("Teleportation beacons removed.");
 
         return true;
     }
 
-    private static void ReleaseHeldObject(PlayerAvatar avatar)
+    internal static void ReleaseHeldObject(PlayerAvatar avatar)
     {
         Transform held = avatar.physGrabber.grabbedObjectTransform;
 
@@ -97,7 +96,7 @@ internal class TeleportationSkill : Skill
     }
 
     // Same approach as the game's own debug teleport: the avatar follows the controller, or the tumble body while tumbling.
-    private static void TeleportPlayer(PlayerAvatar avatar, Vector3 position)
+    internal static void TeleportPlayer(PlayerAvatar avatar, Vector3 position)
     {
         if (Traverse.Create(avatar).Field("isTumbling").GetValue<bool>())
         {
