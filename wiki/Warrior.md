@@ -4,7 +4,7 @@
 
 > Grow bigger, boost your strength and never overcharge.
 
-- **Cooldown:** 30s
+- **Cooldown:** 60s
 - **Duration:** 15s
 - **Strength levels:** +20 (grab & throw strength)
 - **Size:** x1.5

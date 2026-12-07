@@ -9,7 +9,7 @@ internal class RikikiSkill : Skill
     {
         Name = "Rikiki";
         Description = "Halves the size of the valuable you're holding.";
-        Cooldown = SkillConfig.Cooldown("Rikiki", 180f);
+        Cooldown = SkillConfig.Cooldown("Rikiki", 60f);
 
         AddProperty("Size: x{0:0.##}", SizeMultiplier);
     }

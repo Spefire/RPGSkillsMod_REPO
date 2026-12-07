@@ -4,7 +4,7 @@
 
 > Halves the size of the valuable you're holding.
 
-- **Cooldown:** 180s
+- **Cooldown:** 60s
 - **Size:** x0.5
 
 Shrinks the valuable you're holding. Value and weight are unchanged. The effect

@@ -6,9 +6,9 @@
 
 - **Cooldown:** 30s
 - **Radius:** 10m
-- **Total health pool:** 50
+- **Total health pool:** 40
 
-Heals you and any ally within range, sharing a fixed pool of 50 health
+Heals you and any ally within range, sharing a fixed pool of 40 health
 between everyone who still needs healing. Players already at full health
 don't consume a share of the pool.
 

@@ -6,7 +6,7 @@ using UnityEngine;
 
 internal class NaturesBlessingSkill : Skill
 {
-    private readonly int Health = SkillConfig.Int("NaturesBlessing", "Health", 50, 1, 1000, "Total health shared between healed players.");
+    private readonly int Health = SkillConfig.Int("NaturesBlessing", "Health", 40, 1, 1000, "Total health shared between healed players.");
     private readonly float Radius = SkillConfig.Radius("NaturesBlessing", 10f);
 
     public NaturesBlessingSkill()

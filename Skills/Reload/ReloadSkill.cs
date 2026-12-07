@@ -3,11 +3,15 @@ using UnityEngine;
 
 internal class ReloadSkill : Skill
 {
+    private readonly int Bars = SkillConfig.Int("Reload", "Bars", 2, 1, 20, "Battery bars recharged per use.");
+
     public ReloadSkill()
     {
         Name = "Reload";
-        Description = "Recharges one battery bar of your held item.";
+        Description = "Recharges battery bars of your held item.";
         Cooldown = SkillConfig.Cooldown("Reload", 30f);
+
+        AddProperty("Bars: {0}", Bars);
     }
 
     public override bool Execute()
@@ -34,10 +38,10 @@ internal class ReloadSkill : Skill
 
         if (!SemiFunc.IsMultiplayer())
         {
-            relay.Recharge();
+            relay.Recharge(Bars);
             return true;
         }
 
-        return ModNetwork.TryRpcToMaster(relay.GetComponent<PhotonView>(), nameof(PhysGrabObjectRelay.RechargeRPC));
+        return ModNetwork.TryRpcToMaster(relay.GetComponent<PhotonView>(), nameof(PhysGrabObjectRelay.RechargeRPC), Bars);
     }
 }

@@ -15,7 +15,7 @@ internal class BerserkSkill : Skill
     {
         Name = "Berserk";
         Description = "Grow bigger, boost your strength and never overcharge.";
-        Cooldown = SkillConfig.Cooldown("Berserk", 30f);
+        Cooldown = SkillConfig.Cooldown("Berserk", 60f);
         ActiveDuration = Duration;
 
         AddProperty("Strength levels: +{0}", StrengthLevels);

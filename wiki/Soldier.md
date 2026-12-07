@@ -16,10 +16,11 @@ fuse runs out.
 
 ## Reload (Secondary)
 
-> Recharges one battery bar of your held item.
+> Recharges battery bars of your held item.
 
 - **Cooldown:** 30s
+- **Bars:** 2
 
-Refills one battery bar of the item you're holding. Fails (without using the
+Refills two battery bars of the item you're holding. Fails (without using the
 cooldown) if you aren't holding a rechargeable item, or if it's already full.
 In multiplayer the host must have the mod.

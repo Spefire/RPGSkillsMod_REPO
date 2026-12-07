@@ -12,6 +12,10 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 * *Shockwave*: stun duration is now 5s (was 10s).
 * *Doom*: duration is now 5s (was 15s).
 * *Teleportation*: beacon `Radius` is now 1m (was 1.5m).
+* *Berserk*: cooldown is now 60s (was 30s).
+* *Nature's Blessing*: health pool is now 40 (was 50).
+* *Rikiki*: cooldown is now 60s (was 180s).
+* *Reload* recharges 2 battery bars (was 1), configurable with `Bars`.
 
 ---
 

@@ -7,7 +7,7 @@ readiness are shown on the in-level HUD.
 
 | Class | Skill | Slot | Effect | Cooldown | Status |
 |---|---|---|---|---|---|
-| [Warrior](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Warrior.md) | Berserk | Primary | Grow bigger, boost your strength and never overcharge. | 30s | ✅ OK |
+| [Warrior](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Warrior.md) | Berserk | Primary | Grow bigger, boost your strength and never overcharge. | 60s | ✅ OK |
 | [Warrior](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Warrior.md) | Predator Sense | Secondary | Marks all enemies and allies on the map. | 60s | ✅ OK |
 | [Paladin](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Paladin.md) | Divine Taunt | Primary | Invulnerable, but enemies target you. | 60s | 🧪 Testing |
 | [Paladin](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Paladin.md) | Shockwave | Secondary | Stuns all nearby enemies. | 60s | 🧪 Testing |
@@ -20,8 +20,8 @@ readiness are shown on the in-level HUD.
 | [Enchanter](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Enchanter.md) | Transmutation | Primary | Sacrifice health to copy the valuable you're holding. | 180s | 🧪 Testing |
 | [Enchanter](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Enchanter.md) | Teleportation | Secondary | Link two beacons that teleport everyone. | 5s / 180s | 🧪 Testing |
 | [Soldier](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Soldier.md) | Kaboum | Primary | Launches a grenade volley. Hurts allies too. | 60s | ✅ OK |
-| [Soldier](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Soldier.md) | Reload | Secondary | Recharges one battery bar of your held item. | 30s | ✅ OK |
-| [Witch](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Witch.md) | Rikiki | Primary | Halves the size of the valuable you're holding. | 180s | 🧪 Testing |
+| [Soldier](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Soldier.md) | Reload | Secondary | Recharges battery bars of your held item. | 30s | ✅ OK |
+| [Witch](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Witch.md) | Rikiki | Primary | Halves the size of the valuable you're holding. | 60s | 🧪 Testing |
 | [Witch](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Witch.md) | Doom | Secondary | Launches a vortex that pulls everything in. | 60s | 🧪 Testing |
 
 See each class's page for exact radius, durations and other properties.

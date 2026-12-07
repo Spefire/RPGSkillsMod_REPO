@@ -72,7 +72,8 @@ internal static class Loc
         { "Remove beacons", "Retirer les balises" },
 
         { "Reload", "Recharge" },
-        { "Recharges one battery bar of your held item.", "Recharge une barre de batterie de l'objet tenu." },
+        { "Recharges battery bars of your held item.", "Recharge des barres de batterie de l'objet tenu." },
+        { "Bars: {0}", "Barres : {0}" },
 
         { "Kaboum", "Kaboum" },
         { "Launches a grenade volley. Hurts allies too.", "Lance une salve de grenades. Blesse aussi les alliés." },

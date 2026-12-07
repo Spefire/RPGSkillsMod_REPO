@@ -53,12 +53,12 @@ internal class PhysGrabObjectRelay : MonoBehaviour
 
     // Battery and item spawning are host-authoritative, so remote callers go through these RPCs.
     [PunRPC]
-    public void RechargeRPC(PhotonMessageInfo info = default(PhotonMessageInfo))
+    public void RechargeRPC(int bars, PhotonMessageInfo info = default(PhotonMessageInfo))
     {
         if (!PhotonNetwork.IsMasterClient || !ModNetwork.HasMod(info.Sender))
             return;
 
-        Recharge();
+        Recharge(bars);
     }
 
     [PunRPC]
@@ -70,7 +70,7 @@ internal class PhysGrabObjectRelay : MonoBehaviour
         Duplicate();
     }
 
-    public void Recharge()
+    public void Recharge(int bars)
     {
         if (!CanRecharge())
             return;
@@ -78,7 +78,7 @@ internal class PhysGrabObjectRelay : MonoBehaviour
         ItemBattery battery = GetComponent<ItemBattery>();
         float barSize = 100f / Mathf.Max(1, battery.batteryBars);
 
-        battery.SetBatteryLife(Mathf.Min(100, Mathf.CeilToInt(battery.batteryLife + barSize)));
+        battery.SetBatteryLife(Mathf.Min(100, Mathf.CeilToInt(battery.batteryLife + barSize * Mathf.Clamp(bars, 1, 20))));
     }
 
     public bool Duplicate()
