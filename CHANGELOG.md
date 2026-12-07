@@ -6,6 +6,15 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 
 ---
 
+## [3.1.1] - Balance tweaks
+
+### Changed
+* *Shockwave*: stun duration is now 5s (was 10s).
+* *Doom*: duration is now 5s (was 15s).
+* *Teleportation*: beacon `Radius` is now 1m (was 1.5m).
+
+---
+
 ## [3.1.0] - Witch, Berserk, Shockwave & Soldier tweaks
 
 ### Added
