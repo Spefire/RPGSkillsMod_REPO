@@ -6,20 +6,17 @@ internal class MiniRunnerSkill : Skill
     private float timer;
 
     private readonly PlayerScale scale = new PlayerScale();
-    private string grantedSteamId;
 
     private readonly float Duration = SkillConfig.Duration("MiniRunner", 15f);
-    private readonly int SpeedLevels = SkillConfig.Int("MiniRunner", "SpeedLevels", 3, 1, 20, "Sprint speed levels granted while shrunk.");
-    private readonly float SizeMultiplier = SkillConfig.Float("MiniRunner", "SizeMultiplier", 0.25f, 0.1f, 1f, "Size multiplier while shrunk.");
+    private readonly float SizeMultiplier = SkillConfig.Float("MiniRunner", "SizeMultiplier", 0.33f, 0.1f, 1f, "Size multiplier while shrunk.");
 
     public MiniRunnerSkill()
     {
         Name = "Mini Runner";
-        Description = "Infinite stamina, shrink and run faster.";
+        Description = "Infinite stamina and shrink.";
         Cooldown = SkillConfig.Cooldown("MiniRunner", 60f);
         ActiveDuration = Duration;
 
-        AddProperty("Speed levels: +{0}", SpeedLevels);
         AddProperty("Size: x{0:0.##}", SizeMultiplier);
         AddProperty("Duration: {0}s", Duration);
     }
@@ -64,9 +61,6 @@ internal class MiniRunnerSkill : Skill
         active = true;
         timer = Duration;
 
-        grantedSteamId = SemiFunc.PlayerGetSteamID(PlayerAvatar.instance);
-        PunManager.instance.UpgradePlayerSprintSpeed(grantedSteamId, SpeedLevels);
-
         return true;
     }
 
@@ -75,13 +69,6 @@ internal class MiniRunnerSkill : Skill
         active = false;
 
         scale.Restore();
-
-        if (PunManager.instance != null && grantedSteamId != null)
-            PunManager.instance.UpgradePlayerSprintSpeed(grantedSteamId, -SpeedLevels);
-        else
-            Plugin.Log.LogWarning("Mini Runner skill ended but the speed bonus could not be reverted.");
-
-        grantedSteamId = null;
 
         Plugin.Log.LogInfo("Mini Runner skill ended.");
     }
