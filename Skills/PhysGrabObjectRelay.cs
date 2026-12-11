@@ -39,28 +39,12 @@ internal class PhysGrabObjectRelay : MonoBehaviour
         transform.localScale *= Mathf.Clamp(multiplier, 0.1f, 0.9f);
     }
 
-    public bool CanRecharge()
-    {
-        ItemBattery battery = GetComponent<ItemBattery>();
-
-        return battery != null && !battery.isUnchargable && battery.batteryLife < 100f;
-    }
-
     public bool CanDuplicate()
     {
         return GetComponent<ValuableObject>() != null;
     }
 
-    // Battery and item spawning are host-authoritative, so remote callers go through these RPCs.
-    [PunRPC]
-    public void RechargeRPC(int bars, PhotonMessageInfo info = default(PhotonMessageInfo))
-    {
-        if (!PhotonNetwork.IsMasterClient || !ModNetwork.HasMod(info.Sender))
-            return;
-
-        Recharge(bars);
-    }
-
+    // Item spawning is host-authoritative, so remote callers go through this RPC.
     [PunRPC]
     public void DuplicateRPC(PhotonMessageInfo info = default(PhotonMessageInfo))
     {
@@ -68,17 +52,6 @@ internal class PhysGrabObjectRelay : MonoBehaviour
             return;
 
         Duplicate();
-    }
-
-    public void Recharge(int bars)
-    {
-        if (!CanRecharge())
-            return;
-
-        ItemBattery battery = GetComponent<ItemBattery>();
-        float barSize = 100f / Mathf.Max(1, battery.batteryBars);
-
-        battery.SetBatteryLife(Mathf.Min(100, Mathf.CeilToInt(battery.batteryLife + barSize * Mathf.Clamp(bars, 1, 20))));
     }
 
     public bool Duplicate()

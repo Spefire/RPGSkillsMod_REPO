@@ -15,6 +15,7 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 * *Doom*: cooldown is now 60s (was 180s). Only the game's native vortex pulls now, and `Radius` is removed.
 * *Raise Dead*: the revived player is invincible for 5s (needs the mod on their side in multiplayer).
 * *Divine Taunt*: on activation, all enemies now target you, including those without vision or already chasing.
+* *Reload* is replaced by **Unlimited Charges**: items you hold use no battery for 15s (cooldown 60s). The host must have the mod in multiplayer.
 * *Phantom*: enemies currently seeing or chasing you lose you on activation.
 
 ### Fixed

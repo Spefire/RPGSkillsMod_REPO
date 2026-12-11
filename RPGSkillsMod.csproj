@@ -110,7 +110,8 @@
     <Compile Include="Skills\Teleportation\TeleportationRelay.cs" />
     <Compile Include="Skills\PlayerScale.cs" />
     <Compile Include="Skills\PlayerScaleRelay.cs" />
-    <Compile Include="Skills\Reload\ReloadSkill.cs" />
+    <Compile Include="Skills\UnlimitedCharges\UnlimitedChargesRelay.cs" />
+    <Compile Include="Skills\UnlimitedCharges\UnlimitedChargesSkill.cs" />
     <Compile Include="Skills\NaturesBlessing\NaturesBlessingSkill.cs" />
     <Compile Include="Skills\Shockwave\ShockwaveSkill.cs" />
     <Compile Include="Skills\RaiseDead\RaiseDeadSkill.cs" />

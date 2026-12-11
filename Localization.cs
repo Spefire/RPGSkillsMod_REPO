@@ -71,8 +71,8 @@ internal static class Loc
         { "Place second beacon", "Poser la seconde balise" },
         { "Remove beacons", "Retirer les balises" },
 
-        { "Reload", "Recharge" },
-        { "Recharges battery bars of your held item.", "Recharge des barres de batterie de l'objet tenu." },
+        { "Unlimited Charges", "Charges illimitées" },
+        { "Items you hold use no battery.", "Les objets tenus ne consomment pas de batterie." },
         { "Bars: {0}", "Barres : {0}" },
 
         { "Kaboum", "Kaboum" },

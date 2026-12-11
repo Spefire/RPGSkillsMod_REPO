@@ -14,13 +14,13 @@ fuse runs out.
 > **Warning:** the explosions hurt everyone, you and your teammates included.
 > In multiplayer the host must have the mod.
 
-## Reload (Secondary)
+## Unlimited Charges (Secondary)
 
-> Recharges battery bars of your held item.
+> Items you hold use no battery.
 
-- **Cooldown:** 30s
-- **Bars:** 2
+- **Cooldown:** 60s
+- **Duration:** 15s
 
-Refills two battery bars of the item you're holding. Fails (without using the
-cooldown) if you aren't holding a rechargeable item, or if it's already full.
-In multiplayer the host must have the mod.
+For the duration, any item you hold (gun, melee weapon, flashlight, etc.)
+doesn't consume its battery. Items you put down drain normally. In
+multiplayer the host must have the mod.

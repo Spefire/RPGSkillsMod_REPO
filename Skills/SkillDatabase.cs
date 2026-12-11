@@ -46,7 +46,7 @@ public static class SkillDatabase
         },
         {
             PlayerClass.Soldier,
-            new ClassSkills(new KaboumSkill(), new ReloadSkill())
+            new ClassSkills(new KaboumSkill(), new UnlimitedChargesSkill())
         },
         {
             PlayerClass.Witch,

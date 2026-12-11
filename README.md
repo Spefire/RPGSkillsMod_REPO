@@ -27,7 +27,7 @@ Install **RPGSkillsMod** from [Thunderstore](https://thunderstore.io/c/repo/p/Sp
 | **Druid** | Nature's Blessing, Raise Dead | ✅ OK |
 | **Mage** | Phantom, Reinforce | ✅ OK |
 | **Enchanter** | Transmutation, Teleportation | 🧪 Testing |
-| **Soldier** | Kaboum, Reload | ✅ OK |
+| **Soldier** | Kaboum, Unlimited Charges | ✅ OK |
 | **Witch** | Rikiki, Doom | 🧪 Testing |
 
 Full effect descriptions, cooldowns, radius and durations for every skill are on the **[Wiki](https://thunderstore.io/c/repo/p/Spefire/RPGSkillsMod/wiki)**.

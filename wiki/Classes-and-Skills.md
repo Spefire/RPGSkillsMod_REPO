@@ -20,7 +20,7 @@ readiness are shown on the in-level HUD.
 | [Enchanter](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Enchanter.md) | Transmutation | Primary | Sacrifice health to copy the valuable you're holding. | 180s | 🧪 Testing |
 | [Enchanter](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Enchanter.md) | Teleportation | Secondary | Link two beacons that teleport everyone. | 5s / 180s | 🧪 Testing |
 | [Soldier](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Soldier.md) | Kaboum | Primary | Launches a grenade volley. Hurts allies too. | 60s | ✅ OK |
-| [Soldier](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Soldier.md) | Reload | Secondary | Recharges battery bars of your held item. | 30s | ✅ OK |
+| [Soldier](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Soldier.md) | Unlimited Charges | Secondary | Items you hold use no battery. | 60s | ✅ OK |
 | [Witch](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Witch.md) | Rikiki | Primary | Halves the size of the valuable you're holding. | 60s | 🧪 Testing |
 | [Witch](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Witch.md) | Doom | Secondary | Launches a vortex that pulls everything in. | 60s | 🧪 Testing |
 
