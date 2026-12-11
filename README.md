@@ -25,9 +25,9 @@ Install **RPGSkillsMod** from [Thunderstore](https://thunderstore.io/c/repo/p/Sp
 | **Paladin** | Divine Taunt, Shockwave | 🧪 Testing |
 | **Scout** | Mini Runner, Treasure Sense | ✅ OK |
 | **Druid** | Nature's Blessing, Raise Dead | ✅ OK |
-| **Mage** | Phantom, Reinforce | ✅ OK |
+| **Mage** | Phantom, Reinforce | 🧪 Testing |
 | **Enchanter** | Transmutation, Teleportation | 🧪 Testing |
-| **Soldier** | Kaboum, Unlimited Charges | ✅ OK |
+| **Soldier** | Kaboum, Unlimited Charges | 🧪 Testing |
 | **Witch** | Rikiki, Doom | 🧪 Testing |
 
 Full effect descriptions, cooldowns, radius and durations for every skill are on the **[Wiki](https://thunderstore.io/c/repo/p/Spefire/RPGSkillsMod/wiki)**.
