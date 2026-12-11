@@ -35,7 +35,7 @@ internal class DivineTauntSkill : Skill
         {
             if (!SemiFunc.IsMultiplayer())
             {
-                enemy.SetChaseTarget(caster);
+                EnemyMapReveal.ForceChase(enemy, caster);
             }
             else
             {

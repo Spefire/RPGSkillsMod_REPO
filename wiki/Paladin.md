@@ -7,8 +7,9 @@
 - **Cooldown:** 60s
 - **Duration:** 15s
 
-Grants you temporary invulnerability to all damage, and forces every enemy
-on the map to target you for the duration.
+Grants you temporary invulnerability to all damage. On activation, every
+enemy on the map targets you, even those without vision or already chasing
+someone else.
 
 ## Shockwave (Secondary)
 
