@@ -11,7 +11,7 @@ readiness are shown on the in-level HUD.
 | [Warrior](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Warrior.md) | Predator Sense | Secondary | Marks all enemies and allies on the map. | 60s | ✅ OK |
 | [Paladin](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Paladin.md) | Divine Taunt | Primary | Invulnerable, but enemies target you. | 60s | 🧪 Testing |
 | [Paladin](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Paladin.md) | Shockwave | Secondary | Stuns all nearby enemies. | 60s | 🧪 Testing |
-| [Scout](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Scout.md) | Mini Runner | Primary | Infinite stamina and shrink. | 60s | ✅ OK |
+| [Scout](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Scout.md) | Mini Runner | Primary | Infinite stamina, shrink and a minimum sprint speed. | 60s | ✅ OK |
 | [Scout](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Scout.md) | Treasure Sense | Secondary | Reveals valuables in your room. | 30s | ✅ OK |
 | [Druid](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Druid.md) | Nature's Blessing | Primary | Heals nearby allies. | 30s | ✅ OK |
 | [Druid](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Druid.md) | Raise Dead | Secondary | Revive yourself or an ally. | 180s | ✅ OK |

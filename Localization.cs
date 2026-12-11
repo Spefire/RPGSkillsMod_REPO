@@ -30,7 +30,8 @@ internal static class Loc
         { "Min. strength level: {0}", "Niveau de force min. : {0}" },
 
         { "Mini Runner", "Mini-coureur" },
-        { "Infinite stamina and shrink.", "Endurance infinie et rétrécissement." },
+        { "Infinite stamina, shrink and a minimum sprint speed.", "Endurance infinie, rétrécissement et vitesse de sprint minimale." },
+        { "Min. speed level: {0}", "Niveau de vitesse min. : {0}" },
 
         { "Nature's Blessing", "Bénédiction de la nature" },
         { "Heals nearby allies.", "Soigne les alliés proches." },
