@@ -102,12 +102,12 @@ internal class PhysGrabObjectRelay : MonoBehaviour
         if (copy == null)
             return false;
 
-        // Keeps the copy worth the same as the original instead of re-rolling its value.
+        // Keeps the copy worth the original's current (damaged) value instead of re-rolling its value.
         ValuableObject original = GetComponent<ValuableObject>();
         ValuableObject duplicate = copy.GetComponent<ValuableObject>();
 
         if (duplicate != null)
-            Traverse.Create(duplicate).Field("dollarValueOverride").SetValue((int)Traverse.Create(original).Field("dollarValueOriginal").GetValue<float>());
+            Traverse.Create(duplicate).Field("dollarValueOverride").SetValue(Mathf.RoundToInt(Traverse.Create(original).Field("dollarValueCurrent").GetValue<float>()));
 
         return true;
     }

@@ -6,6 +6,13 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 
 ---
 
+## [Unreleased]
+
+### Fixed
+* *Transmutation*: health cost and the copy's value now use the valuable's current (damaged) value instead of its original one.
+
+---
+
 ## [3.1.2] - Berserk, Shockwave & Doom fixes
 
 ### Changed

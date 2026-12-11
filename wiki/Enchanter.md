@@ -5,10 +5,10 @@
 > Sacrifice health to copy the valuable you're holding.
 
 - **Cooldown:** 180s
-- **Health cost:** 1 per $500 of value
+- **Health cost:** 1 per $500 of current value
 
 Spawns a copy of the valuable you're holding just above it, worth the same
-amount. Fails (without using the cooldown) if you aren't holding a valuable,
+amount as its current value (after damage). Fails (without using the cooldown) if you aren't holding a valuable,
 or if your health is below the cost (paying exactly all your health kills you); equipment items (grenades,
 guns, upgrades...) can't be copied. In multiplayer the host must have the mod.
 

@@ -38,7 +38,7 @@ internal class TransmutationSkill : Skill
         if (relay == null || !relay.CanDuplicate())
             return Fail("held item isn't a valuable");
 
-        float value = Traverse.Create(heldTransform.GetComponent<ValuableObject>()).Field("dollarValueOriginal").GetValue<float>();
+        float value = Traverse.Create(heldTransform.GetComponent<ValuableObject>()).Field("dollarValueCurrent").GetValue<float>();
         int cost = Mathf.CeilToInt(value / DollarsPerHealth);
         int health = Traverse.Create(caster.playerHealth).Field("health").GetValue<int>();
 
