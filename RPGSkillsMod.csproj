@@ -127,6 +127,7 @@
     <Compile Include="Skills\MiniRunner\MiniRunnerSkill.cs" />
     <Compile Include="Skills\TreasureSense\TreasureSenseSkill.cs" />
     <Compile Include="Skills\Berserk\BerserkSkill.cs" />
+    <Compile Include="Skills\Berserk\BerserkRelay.cs" />
     <Compile Include="Skills\SkillConfig.cs" />
     <Compile Include="Skills\SkillController.cs" />
     <Compile Include="Skills\SkillManager.cs" />

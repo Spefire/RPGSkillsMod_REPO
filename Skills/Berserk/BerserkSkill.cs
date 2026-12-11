@@ -4,7 +4,6 @@ internal class BerserkSkill : Skill
 {
     private bool active;
     private float timer;
-    private string grantedSteamId;
 
     private readonly PlayerScale scale = new PlayerScale();
     private readonly int StrengthLevels = SkillConfig.Int("Berserk", "StrengthLevels", 20, 1, 100, "Grab and throw strength levels granted.");
@@ -52,15 +51,16 @@ internal class BerserkSkill : Skill
         if (active)
             return Fail("already active");
 
+        if (SemiFunc.IsMultiplayer() && !ModNetwork.EnsureHostHasMod())
+            return Fail("host doesn't have the mod");
+
         if (!scale.Apply(SizeMultiplier))
             return Fail("player collision not found");
 
         active = true;
         timer = Duration;
-        grantedSteamId = SemiFunc.PlayerGetSteamID(PlayerAvatar.instance);
 
-        PunManager.instance.UpgradePlayerGrabStrength(grantedSteamId, StrengthLevels);
-        PunManager.instance.UpgradePlayerThrowStrength(grantedSteamId, StrengthLevels);
+        BerserkRelay.Broadcast(StrengthLevels);
 
         return true;
     }
@@ -77,17 +77,7 @@ internal class BerserkSkill : Skill
 
         scale.Restore();
 
-        if (PunManager.instance != null && grantedSteamId != null)
-        {
-            PunManager.instance.UpgradePlayerGrabStrength(grantedSteamId, -StrengthLevels);
-            PunManager.instance.UpgradePlayerThrowStrength(grantedSteamId, -StrengthLevels);
-        }
-        else
-        {
-            Plugin.Log.LogWarning("Berserk skill ended but the strength bonus could not be reverted.");
-        }
-
-        grantedSteamId = null;
+        BerserkRelay.Broadcast(0);
 
         Plugin.Log.LogInfo("Berserk skill ended.");
     }
