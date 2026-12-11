@@ -49,6 +49,7 @@ internal class PhantomSkill : Skill
         if (!SemiFunc.IsMultiplayer())
         {
             caster.EnemyVisionFreezeTimerSet(Duration);
+            PhantomRelay.HideFromEnemies(caster);
             return true;
         }
 

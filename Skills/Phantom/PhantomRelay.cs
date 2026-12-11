@@ -9,12 +9,24 @@ internal class PhantomRelay : MonoBehaviour
     private int grantedWings;
 
     [PunRPC]
-    public void SetVisionFreezeRPC(float duration)
+    public void SetVisionFreezeRPC(float duration, PhotonMessageInfo info = default(PhotonMessageInfo))
     {
         PlayerAvatar target = GetComponent<PlayerAvatar>();
 
-        if (target != null)
-            target.EnemyVisionFreezeTimerSet(duration);
+        if (target == null)
+            return;
+
+        if (SemiFunc.IsMultiplayer() && (!PhotonNetwork.IsMasterClient || info.Sender != target.photonView.Owner))
+            return;
+
+        target.EnemyVisionFreezeTimerSet(duration);
+        HideFromEnemies(target);
+    }
+
+    public static void HideFromEnemies(PlayerAvatar target)
+    {
+        foreach (Enemy enemy in Object.FindObjectsByType<Enemy>(FindObjectsSortMode.None))
+            EnemyMapReveal.Forget(enemy, target);
     }
 
     [PunRPC]

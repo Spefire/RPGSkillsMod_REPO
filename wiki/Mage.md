@@ -9,13 +9,10 @@
 - **Wings level:** 10
 
 Makes you undetectable by enemies and gives you a floating, zero-gravity
-effect for the duration. You also get tumble wings: tumble (in the air) to
+effect for the duration. Enemies currently seeing or chasing you lose you on
+activation. You also get tumble wings: tumble (in the air) to
 fly freely in the direction you look, with an unlimited wing gauge. Other
 players see your wings.
-
-> **Note:** Phantom only prevents **new** enemy detections; it
-> doesn't un-taunt enemies that are already chasing you when the skill is
-> used.
 
 ## Reinforce (Secondary)
 
