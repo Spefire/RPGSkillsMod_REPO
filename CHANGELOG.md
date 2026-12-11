@@ -6,6 +6,17 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 
 ---
 
+## [3.1.2] - Berserk, Shockwave & Doom fixes
+
+### Changed
+* *Doom*: cooldown is now 60s (was 180s). Only the game's native vortex pulls now, and `Radius` is removed.
+
+### Fixed
+* *Berserk*: the strength bonus now works for clients (it only applied locally before).
+* *Shockwave* now actually repels enemies: the push is applied to their real physics body, away from you.
+
+---
+
 ## [3.1.1] - Balance tweaks
 
 ### Changed
