@@ -9,6 +9,7 @@ you launch the game with the mod installed.
 | Setting | Default | Description |
 |---|---|---|
 | `EnableMod` | `true` | Enable or disable the mod entirely. |
+| `DebugMode` | `false` | Sets every skill cooldown to 20s and allows changing class inside levels. Requires a game restart. |
 
 ## Controls
 

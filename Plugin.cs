@@ -13,6 +13,7 @@ public class Plugin : BaseUnityPlugin
     public const string totallyNormalString = "Why would you want to cheat?... :o It's no fun. :') :'D";
 
     public static ConfigEntry<bool> EnableMod;
+    public static ConfigEntry<bool> DebugMode;
     public static ConfigEntry<KeyCode> PreviousClassKey;
     public static ConfigEntry<KeyCode> NextClassKey;
     public static ConfigEntry<KeyCode> SkillKey;
@@ -36,7 +37,10 @@ public class Plugin : BaseUnityPlugin
         }
     }
 
-    public static bool DebugAllow = false;
+    public static bool DebugAllow
+    {
+        get { return DebugMode != null && DebugMode.Value; }
+    }
 
     void Awake()
     {
@@ -49,6 +53,13 @@ public class Plugin : BaseUnityPlugin
             "EnableMod",
             true,
             "Enable or disable the mod."
+        );
+
+        DebugMode = Config.Bind(
+            "General",
+            "DebugMode",
+            false,
+            "Sets every skill cooldown to 20s and allows changing class inside levels. Requires a game restart."
         );
 
         PreviousClassKey = Config.Bind(
