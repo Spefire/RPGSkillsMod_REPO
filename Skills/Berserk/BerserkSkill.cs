@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 internal class BerserkSkill : Skill
@@ -6,18 +7,18 @@ internal class BerserkSkill : Skill
     private float timer;
 
     private readonly PlayerScale scale = new PlayerScale();
-    private readonly int StrengthLevels = SkillConfig.Int("Berserk", "StrengthLevels", 20, 1, 100, "Grab and throw strength levels granted.");
+    private readonly int MinStrengthLevel = SkillConfig.Int("Berserk", "MinStrengthLevel", 12, 1, 100, "Minimum grab and throw strength level while berserk.");
     private readonly float SizeMultiplier = SkillConfig.Float("Berserk", "SizeMultiplier", 1.5f, 1f, 2f, "Size multiplier while berserk.");
     private readonly float Duration = SkillConfig.Duration("Berserk", 15f);
 
     public BerserkSkill()
     {
         Name = "Berserk";
-        Description = "Grow bigger, boost your strength and never overcharge.";
+        Description = "Grow bigger, raise your strength to a minimum and never overcharge.";
         Cooldown = SkillConfig.Cooldown("Berserk", 60f);
         ActiveDuration = Duration;
 
-        AddProperty("Strength levels: +{0}", StrengthLevels);
+        AddProperty("Min. strength level: {0}", MinStrengthLevel);
         AddProperty("Size: x{0:0.##}", SizeMultiplier);
         AddProperty("Duration: {0}s", Duration);
     }
@@ -60,9 +61,19 @@ internal class BerserkSkill : Skill
         active = true;
         timer = Duration;
 
-        BerserkRelay.Broadcast(StrengthLevels);
+        BerserkRelay.Broadcast(MissingLevels(StatsManager.instance.playerUpgradeStrength), MissingLevels(StatsManager.instance.playerUpgradeThrow));
 
         return true;
+    }
+
+    // Only tops up to the minimum: players who bought more upgrades keep their own level.
+    private int MissingLevels(Dictionary<string, int> upgrades)
+    {
+        string steamId = SemiFunc.PlayerGetSteamID(PlayerAvatar.instance);
+
+        upgrades.TryGetValue(steamId, out int level);
+
+        return Mathf.Max(0, MinStrengthLevel - level);
     }
 
     public override void Cancel()
@@ -77,7 +88,7 @@ internal class BerserkSkill : Skill
 
         scale.Restore();
 
-        BerserkRelay.Broadcast(0);
+        BerserkRelay.Broadcast(0, 0);
 
         Plugin.Log.LogInfo("Berserk skill ended.");
     }

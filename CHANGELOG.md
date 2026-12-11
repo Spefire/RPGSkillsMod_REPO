@@ -12,6 +12,7 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 * Skill settings (`Cooldown`, `Duration`, `Radius`, `SizeMultiplier`...) are no longer configurable: values are fixed in the code so balance changes reach everyone. Controls and `EnableMod` stay configurable.
 * New `DebugMode` setting (off by default): 20s cooldowns and class change allowed inside levels.
 * *Mini Runner*: the sprint speed bonus is removed and size is now x0.33 (was x0.25).
+* *Berserk*: the strength bonus (+20) becomes a minimum: grab and throw strength are raised to level 12 if lower, never reduced.
 * *Doom*: cooldown is now 60s (was 180s). Only the game's native vortex pulls now, and `Radius` is removed.
 * *Raise Dead*: the revived player is invincible for 5s (needs the mod on their side in multiplayer).
 * *Divine Taunt*: on activation, all enemies now target you, including those without vision or already chasing.

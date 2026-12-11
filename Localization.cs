@@ -26,8 +26,8 @@ internal static class Loc
         { "No skill", "Aucune compétence" },
 
         { "Berserk", "Berserk" },
-        { "Grow bigger, boost your strength and never overcharge.", "Grandissez, boostez votre force et ne surchargez jamais." },
-        { "Strength levels: +{0}", "Niveaux de force : +{0}" },
+        { "Grow bigger, raise your strength to a minimum and never overcharge.", "Grandissez, portez votre force à un minimum et ne surchargez jamais." },
+        { "Min. strength level: {0}", "Niveau de force min. : {0}" },
 
         { "Mini Runner", "Mini-coureur" },
         { "Infinite stamina and shrink.", "Endurance infinie et rétrécissement." },
