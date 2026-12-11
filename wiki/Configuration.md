@@ -26,27 +26,6 @@ in-game.
 
 ## Skills
 
-Each skill has its own section (named after the skill) in the config file.
-Changes require a game restart. In multiplayer, the values used are those of
-the player casting the skill.
-
-| Section | Settings (default) |
-|---|---|
-| `DivineTaunt` | `Cooldown` (60), `Duration` (15) |
-| `NaturesBlessing` | `Cooldown` (30), `Radius` (10), `Health` (40) |
-| `MiniRunner` | `Cooldown` (60), `Duration` (15), `SpeedLevels` (3), `SizeMultiplier` (0.25) |
-| `Shockwave` | `Cooldown` (60), `Radius` (10), `Duration` (5, stun) |
-| `Reinforce` | `Cooldown` (60) |
-| `Phantom` | `Cooldown` (60), `Duration` (15), `WingsLevel` (10) |
-| `RaiseDead` | `Cooldown` (180) |
-| `PredatorSense` | `Cooldown` (60), `Duration` (15) | |
-| `Berserk` | `Cooldown` (60), `Duration` (15), `StrengthLevels` (20), `SizeMultiplier` (1.5) |
-| `TreasureSense` | `Cooldown` (30) |
-| `Transmutation` | `Cooldown` (180), `DollarsPerHealth` (500) |
-| `Teleportation` | `Cooldown` (180, after removing the beacons), `PlaceCooldown` (5, after placing a beacon), `Radius` (1, trigger) |
-| `Reload` | `Cooldown` (30), `Bars` (2) |
-| `Kaboum` | `Cooldown` (60), `Grenades` (3) |
-| `Rikiki` | `Cooldown` (60), `SizeMultiplier` (0.5) |
-| `Doom` | `Cooldown` (60), `Duration` (5) |
-
-Cooldowns and durations are in seconds, radii in meters.
+Skill values (cooldowns, durations, radii...) are fixed and can't be
+configured, so balance changes always apply to everyone. They are listed on
+each [class page](https://github.com/Spefire/RPGSkillsMod_REPO/blob/master/wiki/Classes-and-Skills.md).
