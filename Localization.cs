@@ -38,6 +38,7 @@ internal static class Loc
 
         { "Raise Dead", "Réanimation" },
         { "Revive yourself or an ally.", "Ressuscitez-vous ou un allié." },
+        { "Invincibility: {0}s", "Invincibilité : {0}s" },
 
         { "Predator Sense", "Sens du prédateur" },
         { "Marks all enemies and allies on the map.", "Marque tous les ennemis et alliés sur la carte." },

@@ -17,6 +17,9 @@ don't consume a share of the pool.
 > Revive yourself or an ally.
 
 - **Cooldown:** 180s
+- **Invincibility:** 5s after the revive
 
 Revives yourself if downed, or revives a fallen ally whose severed head
-you're physically holding.
+you're physically holding. The revived player comes back with 1 health and
+full stamina, and can't take damage for 5s. In multiplayer the invincibility
+needs the revived player to have the mod.

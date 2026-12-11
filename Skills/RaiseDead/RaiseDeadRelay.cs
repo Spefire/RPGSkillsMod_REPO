@@ -5,6 +5,8 @@ using UnityEngine;
 
 internal class RaiseDeadRelay : MonoBehaviour
 {
+    public const float InvincibilitySeconds = 5f;
+
     internal static readonly Dictionary<PlayerAvatar, Vector3> LastDeathPosition = new Dictionary<PlayerAvatar, Vector3>();
 
     [PunRPC]
@@ -14,6 +16,18 @@ internal class RaiseDeadRelay : MonoBehaviour
 
         if (target != null)
             ReviveWithCorrectPosition(target, revivedByTruck);
+    }
+
+    // Invincibility is decided by the revived player's own client, and the game only grants 1s on revive.
+    [PunRPC]
+    public void GrantInvincibilityRPC(float duration, PhotonMessageInfo info = default(PhotonMessageInfo))
+    {
+        PlayerAvatar avatar = GetComponent<PlayerAvatar>();
+
+        if (avatar == null || info.Sender == null || !info.Sender.IsMasterClient || !avatar.photonView.IsMine)
+            return;
+
+        avatar.playerHealth.InvincibleSet(Mathf.Clamp(duration, 0f, InvincibilitySeconds));
     }
 
     internal static void ReviveWithCorrectPosition(PlayerAvatar target, bool revivedByTruck)
@@ -31,7 +45,22 @@ internal class RaiseDeadRelay : MonoBehaviour
 
         target.Revive(revivedByTruck);
 
+        GrantInvincibility(target);
+
         LastDeathPosition.Remove(target);
+    }
+
+    // Sent right after the revive so it lands after the game's own 1s invincibility.
+    private static void GrantInvincibility(PlayerAvatar target)
+    {
+        if (!SemiFunc.IsMultiplayer())
+        {
+            target.playerHealth.InvincibleSet(InvincibilitySeconds);
+            return;
+        }
+
+        if (ModNetwork.HasMod(target.photonView.Owner))
+            target.photonView.RPC(nameof(GrantInvincibilityRPC), target.photonView.Owner, InvincibilitySeconds);
     }
 
     internal static void RememberDeathPosition(PlayerAvatar avatar)

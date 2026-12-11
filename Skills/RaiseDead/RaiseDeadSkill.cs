@@ -9,6 +9,8 @@ internal class RaiseDeadSkill : Skill
         Name = "Raise Dead";
         Description = "Revive yourself or an ally.";
         Cooldown = SkillConfig.Cooldown("RaiseDead", 180f);
+
+        AddProperty("Invincibility: {0}s", RaiseDeadRelay.InvincibilitySeconds);
     }
 
     public override bool Execute()

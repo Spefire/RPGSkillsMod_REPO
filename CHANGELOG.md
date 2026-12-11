@@ -13,6 +13,8 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 * New `DebugMode` setting (off by default): 20s cooldowns and class change allowed inside levels.
 * *Mini Runner*: the sprint speed bonus is removed and size is now x0.33 (was x0.25).
 * *Doom*: cooldown is now 60s (was 180s). Only the game's native vortex pulls now, and `Radius` is removed.
+* *Raise Dead*: the revived player is invincible for 5s (needs the mod on their side in multiplayer).
+* *Divine Taunt*: on activation, all enemies now target you, including those without vision or already chasing.
 
 ### Fixed
 * *Berserk*: the strength bonus now works for clients (it only applied locally before).
