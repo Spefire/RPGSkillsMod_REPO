@@ -5,8 +5,8 @@ internal class ShockwaveSkill : Skill
 {
     private readonly float Radius = SkillConfig.Radius("Shockwave", 10f);
     private readonly float StunDuration = SkillConfig.Duration("Shockwave", 5f);
-    private const float ExplosionForce = 70f;
-    private const float UpwardsModifier = 5f;
+    private const float PushSpeed = 12f;
+    private const float UpwardSpeed = 4f;
 
     public ShockwaveSkill()
     {
@@ -52,23 +52,13 @@ internal class ShockwaveSkill : Skill
 
             if (!SemiFunc.IsMultiplayer())
             {
-                EnemyStateStunned stunned = enemy.GetComponent<EnemyStateStunned>();
-
-                if (stunned != null)
-                    stunned.Set(StunDuration);
-
-                Rigidbody rb = enemy.GetComponent<Rigidbody>();
-
-                if (rb != null)
-                {
-                    rb.AddExplosionForce(ExplosionForce, caster.transform.position, Radius, UpwardsModifier, ForceMode.Impulse);
-                }
+                EnemyMapReveal.StunAndPush(enemy, caster.transform.position, StunDuration, PushSpeed, UpwardSpeed);
             }
             else
             {
                 PhotonView photonView = enemy.GetComponentInParent<EnemyParent>().GetComponent<PhotonView>();
 
-                if (!ModNetwork.TryRpcToMaster(photonView, nameof(EnemyMapReveal.StunAndPushRPC), caster.transform.position, StunDuration, ExplosionForce, Radius, UpwardsModifier))
+                if (!ModNetwork.TryRpcToMaster(photonView, nameof(EnemyMapReveal.StunAndPushRPC), caster.transform.position, StunDuration, PushSpeed, UpwardSpeed))
                     return false;
             }
         }

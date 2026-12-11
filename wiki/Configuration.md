@@ -47,6 +47,6 @@ the player casting the skill.
 | `Reload` | `Cooldown` (30), `Bars` (2) |
 | `Kaboum` | `Cooldown` (60), `Grenades` (3) |
 | `Rikiki` | `Cooldown` (60), `SizeMultiplier` (0.5) |
-| `Doom` | `Cooldown` (60), `Duration` (5), `Radius` (10) |
+| `Doom` | `Cooldown` (60), `Duration` (5) |
 
 Cooldowns and durations are in seconds, radii in meters.

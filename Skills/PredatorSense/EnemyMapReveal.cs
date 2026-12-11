@@ -19,10 +19,21 @@ internal class EnemyMapReveal : MonoBehaviour
     }
 
     [PunRPC]
-    public void StunAndPushRPC(Vector3 casterPosition, float stunDuration, float explosionForce, float radius, float upwardsModifier)
+    public void StunAndPushRPC(Vector3 casterPosition, float stunDuration, float pushSpeed, float upwardSpeed)
     {
-        Enemy enemy = GetComponentInChildren<Enemy>();
+        StunAndPush(GetComponentInChildren<Enemy>(), casterPosition, stunDuration, pushSpeed, upwardSpeed);
+    }
 
+    // The enemy's rigidbody lives on a separate EnemyRigidbody object, not on the Enemy one.
+    public static EnemyRigidbody GetBody(Enemy enemy)
+    {
+        EnemyParent parent = enemy != null ? enemy.GetComponentInParent<EnemyParent>() : null;
+
+        return parent != null ? parent.GetComponentInChildren<EnemyRigidbody>() : null;
+    }
+
+    public static void StunAndPush(Enemy enemy, Vector3 casterPosition, float stunDuration, float pushSpeed, float upwardSpeed)
+    {
         if (enemy == null)
             return;
 
@@ -31,10 +42,22 @@ internal class EnemyMapReveal : MonoBehaviour
         if (stunned != null)
             stunned.Set(stunDuration);
 
-        Rigidbody rb = enemy.GetComponent<Rigidbody>();
+        EnemyRigidbody enemyBody = GetBody(enemy);
+        Rigidbody rb = enemyBody != null ? enemyBody.GetComponent<Rigidbody>() : null;
 
-        if (rb != null)
-            rb.AddExplosionForce(explosionForce, casterPosition, radius, upwardsModifier, ForceMode.Impulse);
+        if (rb == null || rb.isKinematic)
+            return;
+
+        Vector3 away = rb.worldCenterOfMass - casterPosition;
+        away.y = 0f;
+
+        if (away.sqrMagnitude < 0.01f)
+            away = Random.insideUnitSphere;
+
+        away.y = 0f;
+
+        enemyBody.DisableFollowPosition(0.25f, enemyBody.stunResetSpeed);
+        rb.AddForce(away.normalized * pushSpeed + Vector3.up * upwardSpeed, ForceMode.VelocityChange);
     }
 
     [PunRPC]

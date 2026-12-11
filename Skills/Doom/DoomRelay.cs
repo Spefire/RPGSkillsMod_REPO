@@ -1,7 +1,6 @@
 using HarmonyLib;
 using Photon.Pun;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 internal class DoomRelay : MonoBehaviour
@@ -12,17 +11,12 @@ internal class DoomRelay : MonoBehaviour
     private const float ProjectileTimeout = 10f;
     private const float NativeVortexDuration = 5f;
     private const float VortexSearchRadius = 3f;
-    private const float RefreshInterval = 0.2f;
-    private const float ObjectPull = 25f;
-    private const float EnemyPull = 20f;
-    private const float EnemyStun = 0.5f;
-    private const float DampingRadius = 2f;
 
     private ItemStaffVoid staff;
 
     // The projectile and vortex are the Void Staff's own, spawned by the host, so remote casters ask it to do so on their behalf.
     [PunRPC]
-    public void RequestDoomRPC(Vector3 origin, Vector3 direction, float duration, float radius, PhotonMessageInfo info = default(PhotonMessageInfo))
+    public void RequestDoomRPC(Vector3 origin, Vector3 direction, float duration, PhotonMessageInfo info = default(PhotonMessageInfo))
     {
         if (!PhotonNetwork.IsMasterClient || !ModNetwork.HasMod(info.Sender))
             return;
@@ -35,18 +29,18 @@ internal class DoomRelay : MonoBehaviour
         if (Vector3.Distance(origin, caster.transform.position) > MaxOriginDistance)
             return;
 
-        Launch(origin, direction, duration, radius);
+        Launch(origin, direction, duration);
     }
 
-    public void Launch(Vector3 origin, Vector3 direction, float duration, float radius)
+    public void Launch(Vector3 origin, Vector3 direction, float duration)
     {
-        if (direction.sqrMagnitude < 0.01f || float.IsNaN(duration) || float.IsInfinity(duration) || float.IsNaN(radius) || float.IsInfinity(radius))
+        if (direction.sqrMagnitude < 0.01f || float.IsNaN(duration) || float.IsInfinity(duration))
             return;
 
-        StartCoroutine(Cast(origin, direction.normalized, Mathf.Clamp(duration, 0.5f, 600f), Mathf.Clamp(radius, 0.5f, 200f)));
+        StartCoroutine(Cast(origin, direction.normalized, Mathf.Clamp(duration, 0.5f, 600f)));
     }
 
-    private IEnumerator Cast(Vector3 origin, Vector3 direction, float duration, float radius)
+    private IEnumerator Cast(Vector3 origin, Vector3 direction, float duration)
     {
         if (!LoadStaff())
             yield break;
@@ -81,107 +75,19 @@ internal class DoomRelay : MonoBehaviour
 
         Vector3 center = FindVortexCenter(lastPosition);
 
-        yield return StartCoroutine(PullAround(center, duration, radius));
+        yield return StartCoroutine(MaintainVortex(center, duration));
     }
 
     // The native vortex lasts a few seconds only, so it is respawned in place to cover the whole duration.
-    private IEnumerator PullAround(Vector3 center, float duration, float radius)
+    private IEnumerator MaintainVortex(Vector3 center, float duration)
     {
         int vortexCount = Mathf.CeilToInt(duration / NativeVortexDuration);
-        int spawned = 1;
-        float elapsed = 0f;
-        float refresh = 0f;
 
-        List<Rigidbody> bodies = new List<Rigidbody>();
-        List<Enemy> enemies = new List<Enemy>();
-
-        while (elapsed < duration)
+        for (int spawned = 1; spawned < vortexCount; spawned++)
         {
-            if (spawned < vortexCount && elapsed >= spawned * NativeVortexDuration)
-            {
-                Spawn(staff.prefabToInstantiateOnHit, center, Quaternion.identity);
-                spawned++;
-            }
+            yield return new WaitForSeconds(NativeVortexDuration);
 
-            refresh -= Time.fixedDeltaTime;
-
-            if (refresh <= 0f)
-            {
-                refresh = RefreshInterval;
-                Collect(center, radius, bodies, enemies);
-            }
-
-            Pull(center, bodies, ObjectPull);
-            PullEnemies(center, enemies);
-
-            yield return new WaitForFixedUpdate();
-
-            elapsed += Time.fixedDeltaTime;
-        }
-    }
-
-    private static void Collect(Vector3 center, float radius, List<Rigidbody> bodies, List<Enemy> enemies)
-    {
-        bodies.Clear();
-        enemies.Clear();
-
-        foreach (PhysGrabObject physGrabObject in SemiFunc.PhysGrabObjectGetAllWithinRange(radius, center))
-        {
-            if (physGrabObject == null)
-                continue;
-
-            Traverse traverse = Traverse.Create(physGrabObject);
-
-            if (traverse.Field("isPlayer").GetValue<bool>() || traverse.Field("isEnemy").GetValue<bool>())
-                continue;
-
-            Rigidbody body = physGrabObject.GetComponent<Rigidbody>();
-
-            if (body != null && !body.isKinematic)
-                bodies.Add(body);
-        }
-
-        foreach (Enemy enemy in Object.FindObjectsByType<Enemy>(FindObjectsSortMode.None))
-        {
-            if (enemy != null && enemy.CenterTransform != null && Vector3.Distance(enemy.CenterTransform.position, center) <= radius)
-                enemies.Add(enemy);
-        }
-    }
-
-    private static void Pull(Vector3 center, List<Rigidbody> bodies, float acceleration)
-    {
-        foreach (Rigidbody body in bodies)
-        {
-            if (body == null)
-                continue;
-
-            Vector3 offset = center - body.worldCenterOfMass;
-
-            body.AddForce(offset.normalized * acceleration, ForceMode.Acceleration);
-
-            if (offset.magnitude < DampingRadius)
-                body.linearVelocity = Vector3.Lerp(body.linearVelocity, Vector3.zero, 0.1f);
-        }
-    }
-
-    private static void PullEnemies(Vector3 center, List<Enemy> enemies)
-    {
-        foreach (Enemy enemy in enemies)
-        {
-            if (enemy == null)
-                continue;
-
-            EnemyStateStunned stunned = enemy.GetComponent<EnemyStateStunned>();
-
-            if (stunned != null)
-                stunned.Set(EnemyStun);
-
-            Rigidbody body = enemy.GetComponent<Rigidbody>();
-
-            if (body == null || body.isKinematic)
-                continue;
-
-            body.AddForce((center - body.worldCenterOfMass).normalized * EnemyPull, ForceMode.Acceleration);
+            Spawn(staff.prefabToInstantiateOnHit, center, Quaternion.identity);
         }
     }
 

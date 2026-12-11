@@ -2,16 +2,14 @@ using UnityEngine;
 
 internal class DoomSkill : Skill
 {
-    private readonly float Radius = SkillConfig.Radius("Doom", 10f);
     private readonly float Duration = SkillConfig.Duration("Doom", 5f);
 
     public DoomSkill()
     {
         Name = "Doom";
         Description = "Launches a vortex that pulls everything in.";
-        Cooldown = SkillConfig.Cooldown("Doom", 180f);
+        Cooldown = SkillConfig.Cooldown("Doom", 60f);
 
-        AddProperty("Radius: {0}m", Radius);
         AddProperty("Duration: {0}s", Duration);
     }
 
@@ -28,9 +26,9 @@ internal class DoomSkill : Skill
 
         if (!SemiFunc.IsMultiplayer())
         {
-            caster.GetComponent<DoomRelay>().Launch(origin, direction, Duration, Radius);
+            caster.GetComponent<DoomRelay>().Launch(origin, direction, Duration);
         }
-        else if (!ModNetwork.TryRpcToMaster(caster.photonView, nameof(DoomRelay.RequestDoomRPC), origin, direction, Duration, Radius))
+        else if (!ModNetwork.TryRpcToMaster(caster.photonView, nameof(DoomRelay.RequestDoomRPC), origin, direction, Duration))
         {
             return false;
         }

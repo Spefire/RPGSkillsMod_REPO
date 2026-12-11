@@ -18,7 +18,6 @@ already shrunk.
 
 - **Cooldown:** 60s
 - **Duration:** 5s
-- **Radius:** 10m
 
 Throws a vortex ball in the direction you're looking. It opens on the first
 surface it hits, or after about 20m, then pulls in items and enemies around it
