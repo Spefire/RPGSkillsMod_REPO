@@ -6,21 +6,18 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 
 ---
 
-## [Unreleased]
-
-### Fixed
-* *Transmutation*: health cost and the copy's value now use the valuable's current (damaged) value instead of its original one.
-
----
-
-## [3.1.2] - Berserk, Shockwave & Doom fixes
+## [3.2.0] - Fixed skill values, Mini Runner & fixes
 
 ### Changed
+* Skill settings (`Cooldown`, `Duration`, `Radius`, `SizeMultiplier`...) are no longer configurable: values are fixed in the code so balance changes reach everyone. Controls and `EnableMod` stay configurable.
+* New `DebugMode` setting (off by default): 20s cooldowns and class change allowed inside levels.
+* *Mini Runner*: the sprint speed bonus is removed and size is now x0.33 (was x0.25).
 * *Doom*: cooldown is now 60s (was 180s). Only the game's native vortex pulls now, and `Radius` is removed.
 
 ### Fixed
 * *Berserk*: the strength bonus now works for clients (it only applied locally before).
 * *Shockwave* now actually repels enemies: the push is applied to their real physics body, away from you.
+* *Transmutation*: health cost and the copy's value now use the valuable's current (damaged) value instead of its original one.
 
 ---
 
