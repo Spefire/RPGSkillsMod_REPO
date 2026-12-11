@@ -7,10 +7,10 @@
 - **Cooldown:** 60s
 - **Duration:** 15s
 - **Min. speed level:** 4
-- **Size:** x0.33
+- **Size:** x0.3
 
 Keeps your stamina full, raises your sprint speed to level 4 and shrinks your
-size and collision to a third for the duration. If your shop upgrades already
+size and collision to 30% for the duration. If your shop upgrades already
 exceed level 4, you keep your own level. Other players with the mod see your
 model shrink too.
 

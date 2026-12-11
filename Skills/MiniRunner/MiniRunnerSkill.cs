@@ -11,7 +11,7 @@ internal class MiniRunnerSkill : Skill
 
     private readonly float Duration = SkillConfig.Duration("MiniRunner", 15f);
     private readonly int MinSpeedLevel = SkillConfig.Int("MiniRunner", "MinSpeedLevel", 4, 1, 20, "Minimum sprint speed level while shrunk.");
-    private readonly float SizeMultiplier = SkillConfig.Float("MiniRunner", "SizeMultiplier", 0.33f, 0.1f, 1f, "Size multiplier while shrunk.");
+    private readonly float SizeMultiplier = SkillConfig.Float("MiniRunner", "SizeMultiplier", 0.3f, 0.1f, 1f, "Size multiplier while shrunk.");
 
     public MiniRunnerSkill()
     {
